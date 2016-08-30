@@ -23,4 +23,4 @@ tutorial. For Linux users there is also a handy
 [list of all the dependencies you'll need](https://forum.juce.com/t/list-of-juce-dependencies-under-ubuntu-linux/15121).
 
 Once you are comfortable with your IDE of choice and the Projucer as well as the Plugin-Host you can
-start by making some plans.
+start by [making some plans](https://github.com/passivist/GRNLR/wiki/Making-Plans).
