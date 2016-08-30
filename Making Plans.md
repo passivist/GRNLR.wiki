@@ -1,4 +1,4 @@
-### Making Plans
+## Making Plans
 Because I started out with a working prototype that had all the functions that I wanted to implement
 I first thought about which of these functions I wanted to have in the plugin version of the program
 and which I wanted to discard. For me JUCE isn't really a platform I would prototype on *(yet?)* so I
