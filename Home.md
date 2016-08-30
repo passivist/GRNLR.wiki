@@ -24,15 +24,3 @@ tutorial. For Linux users there is also a handy
 
 Once you are comfortable with your IDE of choice and the Projucer as well as the Plugin-Host you can
 start by making some plans.
-
-### Making Plans
-Because I started out with a working prototype that had all the functions that I wanted to implement
-I first thought about which of these functions I wanted to have in the plugin version of the program
-and which I wanted to discard. For me JUCE isn't really a platform I would prototype on *(yet?)* so I
-think it's worthwhile to prototype in a more forgiving environment where you don't really have to
-worry about small changes breaking everything. So let's talk a bit about the prototype and what I
-wanted to accomplish with it before getting into the C++ / JUCE implementation.
-
-#### The Prototype
-The [SuperCollider](https://github.com/passivist/GRNLR_SC) patch this plugin is based on is split
-into four files: ```INIT_GRNLR.scd, GRNLR_GUI.scd, GRNLR_ENGINE.scd, grnlr_synth.scd```.
