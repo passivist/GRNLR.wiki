@@ -100,6 +100,6 @@ the segments upward, positive values curve them downward.
 Here are some examples of different envelope settings and their resulting envelopes:
 
 * center 0.5, sustain: 0, curve: 0:
-![env cent:0.5 sus:0 cur:0]()
+![env cent:0.5 sus:0 cur:0](https://github.com/passivist/GRNLR/blob/master/wikiresources/Envelope/Env_cent0_sus0_cur0.tiff)
 
 * center 0.5, sustain: 0.5, curve 0:
