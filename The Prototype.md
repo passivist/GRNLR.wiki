@@ -12,8 +12,7 @@ The files are seperated by task they to keep the code more readable.
 
 `INIT_GRNLR.scd` contains general setup and initalization of variables and loads and executes the
 contents of `GRNLR_GUI.scd` and `grnlr_synth.scd` which holds the `SynthDef` a SuperCollider Class
-that is responible for defining the function that produces the sound in the end (that explanation is
-of course is  criminaly oversimplified).
+that is responsible for defining the function that produces the sound in the end (that explanation is of course criminally oversimplified).
 
 `GRNLR_GUI` handles as the name implies all the GUI related operations.
 That specifically means setting up the window and handling all the interaction the user has with GUI
@@ -100,6 +99,9 @@ the segments upward, positive values curve them downward.
 Here are some examples of different envelope settings and their resulting envelopes:
 
 * center 0.5, sustain: 0, curve: 0:
-![env cent:0.5 sus:0 cur:0](https://github.com/passivist/GRNLR/blob/master/wikiresources/Envelope/Env_cent0_sus0_cur0.tiff)
+![env cent:0.5 sus:0 cur:0]()
 
 * center 0.5, sustain: 0.5, curve 0:
+
+##### Timbre
+Probably the most obvious parameter
