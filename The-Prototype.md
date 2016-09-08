@@ -2,13 +2,13 @@
 The [SuperCollider](https://github.com/passivist/GRNLR_SC) patch this plugin is based on grew
 out of a longer occupation with granular synthesis and more specifically the lecture of Curtis Roads
 book "Microsound". It was at first developed without a GUI completely relying on SuperColliders
-pattern system. In preperation for a workshop on granular synthesis with SuperCollider I gave in 2015
+pattern system. In preparation for a workshop on granular synthesis with SuperCollider I gave in 2015
 it was developed and given more or less it's current form.
 
-### A semi-short overwiev
+### A semi-short overview
 The prototype is split into four files:
 `INIT_GRNLR.scd, GRNLR_GUI.scd, GRNLR_ENGINE.scd, grnlr_synth.scd`.
-The files are seperated by task they to keep the code more readable.
+The files are separated by task they to keep the code more readable.
 
 `INIT_GRNLR.scd` contains general setup and initalization of variables and loads and executes the
 contents of `GRNLR_GUI.scd` and `grnlr_synth.scd` which holds the `SynthDef` a SuperCollider Class
@@ -18,11 +18,11 @@ that is responsible for defining the function that produces the sound in the end
 That specifically means setting up the window and handling all the interaction the user has with GUI
 elements such as sliders and buttons.
 All the variables are stored in a dictionary we initialize at the top of the file. This dictionary is
-(in classic SuperCollider style) *"sort of global"*. More precicely it's an environment variable that
+(in classic SuperCollider style) *"sort of global"*. More precisely it's an environment variable that
 is in the namespace of the *current environment*.
 
 `GRNLR_ENGINE.scd` contains the main routine (a `Tdef` or *Task definition* which is basically a
-named routine). This routine is responible for getting the values of all the GUI elements and other
+named routine). This routine is responsible for getting the values of all the GUI elements and other
 variables and triggering grains with those values.
 Later in the handling of MIDI data is defined.
 
@@ -98,10 +98,21 @@ the segments upward, positive values curve them downward.
 
 Here are some examples of different envelope settings and their resulting envelopes:
 
-* center 0.5, sustain: 0, curve: 0:
+* center: 0.5, sustain: 0, curve: 0
 ![env cent:0.5 sus:0 cur:0](http://raffaelseyfried.de/GRNLR/Envelope/Env_cent0.5_sus0_cur0.png)
 
-* center 0.5, sustain: 0.5, curve 0:
+* center: 0.5, sustain: 0.5, curve: 0
+![env cent:0.5 sus:0.5 cur:0](http://raffaelseyfried.de/GRNLR/Envelope/Env_cent0.5_sus0.5_cur0.png)
+
+* center: 0, sustain: 0, curve: 0
+![env cent:0.5 sus:0.5 cur:0](http://raffaelseyfried.de/GRNLR/Envelope/Env_cent0_sus0_cur0.png)
+
+* center: 1, sustain: 0, curve: 3
+![env cent:1 sus:0.5 cur:3](http://raffaelseyfried.de/GRNLR/Envelope/Env_cent1_sus0_cur_neg.png)
+
+* center: 1, sustain: 0, curve: -3
+![env cent:1 sus:0.5 cur:3](http://raffaelseyfried.de/GRNLR/Envelope/Env_cent1_sus0_cur_pos.png)
+
 
 ##### Timbre
 Probably the most obvious parameter
