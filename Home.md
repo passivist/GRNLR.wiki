@@ -10,6 +10,6 @@ so I will often reference the process of "porting" the program from SuperCollide
 Some knowledge in digital audio might come in handy but I'll try to keep the technical details
 as sparse and simple as possible.
 
-You can read about [getting started here](https://github.com/passivist/GRNLR/wiki/Getting-Started)
+You can read about [getting started here](https://github.com/passivist/GRNLR/wiki/01-Getting-Started)
 
 ## About granular synthesis

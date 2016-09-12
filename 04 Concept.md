@@ -2,6 +2,38 @@
 In this paragraph I will try to lay out my initial concept which went into writing the instrument. I
 will point out differences between the plugin and the prototype when necessary.
 
+What I set out to do was to design a flexible but simple to control and understand granular
+instrument. The instrument should be sample based and allow for both steady grain streams and
+scattered clouds.
+
+## About sounds, sets and boundaries
+*"To pick up a gold-tipped fountain pen and inscribe a treble clef and key signature on onionskin
+staff paper is to import a system of composition." - Curtis Roads (Microsound)*
+
+if A is a set of all possible sounds and B is a set of all sounds that can be
+produced by the instrument then B ⊂ A (B is a subset of A). If C is a set of all the sounds that
+make up a specific composition using the instrument then C ⊂ B.
+
+when thinking about instrument design and composition in this way they both describe a process of
+reducing a larger set of sounds to a smaller subset of the larger set.
+composition employs the additional process of giving the sounds a temporal order, or a place in
+time. the available options for the temporal order are also influenced by the design of the
+instrument. for example at a certain speed it becomes impossible for a tuba player to play large
+jumps in intervals resulting in the sound of a 32th tremolo over two octaves at 250bpm is not
+available in the set of sounds used in the context of acoustic  traditional western music.
+
+in traditional music (especially the orchestra) this narrowing of possibilities (at least when   
+thinking about sound) is in part dictated by physics and determined by a long evolutionary
+process. (citation needed) With composers and instrument makers making small changes and
+inventions of new instruments adding new sounds to the orchestral palette.
+
+in electronic music this process happens much more quickly and the distinction between instrument
+maker and composer / performer blurs.
+because of this I think it is very fruitful to think about the implications of instrument design
+for composition and how the two are interconnected in electronic music.
+
+## Sample based synthesis
+
 ## Parameters of granular synthesis
 When developing the prototype especially while playing around with it before I implemented the GUI
 a number of parameters concerning the single grains that seemed useful started to emerge:
@@ -16,24 +48,25 @@ a number of parameters concerning the single grains that seemed useful started t
 ### Inter Onset Time / Duration
 The length of time between the creation of one grain and the next is called duration in my
 implementation. It interacts with the next parameter "density" to also define the length of a
-grain making this a "quasisynchronous" granular synthesizer.
+grain.
 
 ### Length / Density
 The length of the grains is defined as `duration * density`. In practice density defines the
 average number of grains playing no matter if the duration is short or long. This represents a level
 of abstraction from the low level parameters of length and duration which aren't necessarily
 meaningful in the context of real time use.
+
 The definition of length in that way also simplifies the management of the grains in the
-implementation because we know roughly how many grains will be playing at any moment. Because of this
-I was able to set the boundaries for the two parameters "duration" and "density" much more freely
-than otherwise.
+implementation because we know roughly how many grains will be playing at any moment. Because of
+this I was able to set the boundaries for the two parameters "duration" and "density" much more
+freely than otherwise.
 
 Imagine we trigger grains for 1 second. A new grain is created every 1ms (the smallest
 possible value in my implementation) and each grain is 2000ms long (much larger values are possible
 in GRNLR when the duration is greater). After the 1 second we have 1000 grains playing. My
 implementation is certainly not efficient enough (or my computer fast enough) to handle that amount
 of playing grains. When the length is defined as a multiple of the duration however we know even for
-edge cases that we won't be producing far to many grains. This enables us to set the boundaries for
+edge cases that we won't be producing far too many grains. This enables us to set the boundaries for
 the parameters much more generously. By testing I determined that a density of 80 (the length of
 of the grain is 80 times the duration) worked fairly well and didn't limit the sonic flexibility of
 the plugin too much.
@@ -59,7 +92,9 @@ point are set to a fixed position (start and end) and amplitude (zero) while the
 middle can be freely set in amplitude or position (as long as they don't pass each other).
 
 In the JUCE version I decided to implement the envelope in a way that is a bit faster to control
-and easier to program (not needing a fancy GUI).
+and easier to program (not needing a fancy GUI). Additionally it covers most of the ground that the
+SuperCollider implementation but omits some settings I never found myself using anyway.
+
 This envelope has three parameters: `center`, `sustain` and `curve`.
 `sustain` controls how much of the envelope the level is held at 1 (so for example at a sustain of
 0.5 the envelope would have the level 1 for half of the duration of the grain).
