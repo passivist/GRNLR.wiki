@@ -14,8 +14,8 @@ if A is a set of all possible sounds and B is a set of all sounds that can be
 produced by the instrument then B ⊂ A (B is a subset of A). If C is a set of all the sounds that
 make up a specific composition using the instrument then C ⊂ B.
 
-when thinking about instrument design and composition in this way they both describe a process of
-reducing a larger set of sounds to a smaller subset of the larger set.
+When thinking about instrument design and composition in this way they both describe a subtractive
+process of reducing a larger set of sounds to a smaller subset of the larger set.
 composition employs the additional process of giving the sounds a temporal order, or a place in
 time. the available options for the temporal order are also influenced by the design of the
 instrument. for example at a certain speed it becomes impossible for a tuba player to play large
@@ -24,7 +24,7 @@ available in the set of sounds used in the context of acoustic  traditional west
 
 in traditional music (especially the orchestra) this narrowing of possibilities (at least when   
 thinking about sound) is in part dictated by physics and determined by a long evolutionary
-process. (citation needed) With composers and instrument makers making small changes and
+process. With composers and instrument makers making small changes and
 inventions of new instruments adding new sounds to the orchestral palette.
 
 in electronic music this process happens much more quickly and the distinction between instrument
@@ -33,6 +33,14 @@ because of this I think it is very fruitful to think about the implications of i
 for composition and how the two are interconnected in electronic music.
 
 ## Sample based synthesis
+Perhaps the most important decision regarding the design of the instrument is that it is sample
+based. So rather than synthesizing completely new sounds the instrument recontextualises and masks
+the material. The selection of the source material is the most important decision to make while
+composing. The materials timbre and (micro-)structure are the foundation of the sonic process.
+
+Depending on how strong the identity of the material is and how the parameters of the instrument
+are set the material is more or less identifiable. One can think of the mask having more or less
+holes giving the material a chance to shine through.
 
 ## Parameters of granular synthesis
 When developing the prototype especially while playing around with it before I implemented the GUI
@@ -87,6 +95,10 @@ in randomly arpeggiated grains and high values for density result in a very full
 ### Envelope
 Rather than implementing a specific kind of envelope (like a hanning or cosine window) standard for
 granular synthesis I wanted for the synthesizer to have a variable grain envelope.
+Lacking a filter (at least the JUCE version) the envelope is a important tool for sculpting the
+timbre of the resulting sound especially at small grain sizes where the amplitude modulation effects
+of the envelope become more pronounced.
+
 In the SuperCollider version the envelope is a 4-point envelope function. The first and the last
 point are set to a fixed position (start and end) and amplitude (zero) while the points in the
 middle can be freely set in amplitude or position (as long as they don't pass each other).
