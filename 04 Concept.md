@@ -133,3 +133,5 @@ Here are some examples of different envelope settings and their resulting envelo
 ![env cent:1 sus:0.5 cur:3](http://raffaelseyfried.de/GRNLR/Envelope/Env_cent1_sus0_cur_pos.png)
 
 ### Amplitude
+The Amplitude can be set for all future grains via the volume control or randomized resulting in a
+rougher more disjointed sound.
