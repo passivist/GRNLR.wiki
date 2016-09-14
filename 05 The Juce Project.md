@@ -21,21 +21,29 @@ These two classes implement all the main functionality of the plugin: the `Grnlr
 So why are the classes split up that way? GUIs often have to wait for either the user to input something or for callbacks from the operating system. The audio processing has to happen in real time so it is never a good idea to do anything asynchronous (like GUI or loading files) on the audio thread which the code in the AudioProcessor class is running on.
 
 ### PluginProcessor.h
-This file declares the class `GrnlrAudioProcessor`. The class contains a number of attributes (member variables) and methods (member functions) not all of which are of importance to us right now. `GrnlrAudioProcessor` is a subclass of `AudioProcessor` that basically means that this class implements all of the features of it's superclass and add or changes some.
+This file declares the class `GrnlrAudioProcessor`. The class contains a number of attributes ([member variables](http://en.cppreference.com/w/cpp/language/data_members)) and methods ([member functions](http://en.cppreference.com/w/cpp/language/member_functions)) not all of which are of importance to us right now. `GrnlrAudioProcessor` is a subclass of `AudioProcessor` that basically means that this class implements all of the features of it's superclass and add or changes some.
 This behavior is called [inheritance](http://www.cplusplus.com/doc/tutorial/inheritance/) and we will come across this some more later on.
 
-C++ classes have so called access specifiers for their members. The access specifiers are:
+C++ classes have so called [access specifiers](http://en.cppreference.com/w/cpp/language/access) for their members. The access specifiers are:
 * protected (we're not really interested in this for now)
 * private
 * public
 
 These keywords govern how we can interact with the class from the outside. Public members can be accessed from anywhere in the program whereas private members can only be accessed from inside the class.
 
+Before the class is declared we find some statements at the top:
+```C++
+#ifndef PLUGINPROCESSOR_H_INCLUDED
+#define PLUGINPROCESSOR_H_INCLUDED
+
+#include "../JuceLibraryCode/JuceHeader.h"
+```
+The first statements are so called *Header Guards* they assure that the file is not included more than once. At the end of the file the `#ifndef` block is closed with `#endif`.
+
 The first two functions in our class are the *constructor* and the *deconstructor*:
 ```C++
 GrnlrAudioProcessor();
 ~GrnlrAudioProcessor();
-
 ```
 These are special functions responsible for initializing the class as well as allocating and deallocation space for the class in memory.
 
@@ -46,11 +54,32 @@ void releaseResources() override;
 ```
 are executed whenever there is a change the audio configuration (for example on the start of the program or when switching audio devices) or when audio shuts down. They handle setting correct values for the samplingrate or the blocksize or releasing resources like loaded samples when the programm shuts down.
 
-Something you might have noticed is the keyword `override` at the end of the function declaration. This tells us that the function is overriding a virtual function declared a class this class inherits from. For me this the source for a lot of frustrating compiler errors and failing builds because most classes you can inherit from in JUCE have some virtual functions that you have to implement.
+Something you might have noticed is the keyword `override` at the end of the function declaration. This tells us that the function is overriding a [virtual function](http://en.cppreference.com/w/cpp/language/virtual) declared a class this class inherits from. For me this the source for a lot of frustrating compiler errors and failing builds because most classes you can inherit from in JUCE have some virtual functions that you have to implement.
 
 The next function we are interested in is:
 ```C++
 void processBlock (AudioSampleBuffer&, MidiBuffer&) override;
-```  
+```
+
+This is the heart of the program. All audio and midi processing happens here. The function is called once every audio-block and has references to the current audio-block as an `AudioSampleBuffer` and all the midi events since the last function call as a `MidiBuffer` passed into it as arguments.
+
+What follows are a bunch of house-keeping function I won't go into detail on. They set various values and flags required for running the plugin.
+
+Right at the end there are two more interesting functions:
+```C++
+void getStateInformation (MemoryBlock& destData) override;
+void setStateInformation (const void* data, int sizeInBytes) override;
+```
+These functions allow for storing and recalling all the parameters of the plugin. This lets us achieve some persistence for the plugin and we can also implement presets in this way.
 
 ### PluginEditor.h
+This file looks a lot more manageable.
+
+When we look at the constructor we will see than it gets passed a reference to the `GrnlrAudioProcessor` object into it. This reference is also defined as a private member `GrnlrAudioProcessor& processor`. This lets us access the AudioProcessor from inside the AudioProcessorEditor which is very useful whenever we want the GUI to change some aspect of audio processing (like a volume slider).
+
+Apart from the constructor and the deconstructor there are only two more functions:
+```C++
+void paint (Graphics&) override;
+void resized() override;
+```
+The `paint` function handles the drawing of the GUI. The `resized` function is called whenever the window of the application is resized or opened. In this function we will set the position for all the GUI elements.
