@@ -6,42 +6,6 @@ What I set out to do was to design a flexible but simple to control and understa
 instrument. The instrument should be sample based and allow for both steady grain streams and
 scattered clouds.
 
-## About sounds, sets and boundaries
-*"To pick up a gold-tipped fountain pen and inscribe a treble clef and key signature on onionskin
-staff paper is to import a system of composition." - Curtis Roads (Microsound)*
-
-if A is a set of all possible sounds and B is a set of all sounds that can be
-produced by the instrument then B ⊂ A (B is a subset of A). If C is a set of all the sounds that
-make up a specific composition using the instrument then C ⊂ B.
-
-When thinking about instrument design and composition in this way they both describe a subtractive
-process of reducing a larger set of sounds to a smaller subset of the larger set.
-composition employs the additional process of giving the sounds a temporal order, or a place in
-time. the available options for the temporal order are also influenced by the design of the
-instrument. for example at a certain speed it becomes impossible for a tuba player to play large
-jumps in intervals resulting in the sound of a 32th tremolo over two octaves at 250bpm is not
-available in the set of sounds used in the context of acoustic  traditional western music.
-
-in traditional music (especially the orchestra) this narrowing of possibilities (at least when   
-thinking about sound) is in part dictated by physics and determined by a long evolutionary
-process. With composers and instrument makers making small changes and
-inventions of new instruments adding new sounds to the orchestral palette.
-
-in electronic music this process happens much more quickly and the distinction between instrument
-maker and composer / performer blurs.
-because of this I think it is very fruitful to think about the implications of instrument design
-for composition and how the two are interconnected in electronic music.
-
-## Sample based synthesis
-Perhaps the most important decision regarding the design of the instrument is that it is sample
-based. So rather than synthesizing completely new sounds the instrument recontextualises and masks
-the material. The selection of the source material is the most important decision to make while
-composing. The materials timbre and (micro-)structure are the foundation of the sonic process.
-
-Depending on how strong the identity of the material is and how the parameters of the instrument
-are set the material is more or less identifiable. One can think of the mask having more or less
-holes giving the material a chance to shine through.
-
 ## Parameters of granular synthesis
 When developing the prototype especially while playing around with it before I implemented the GUI
 a number of parameters concerning the single grains that seemed useful started to emerge:
@@ -90,7 +54,7 @@ value randomly chosen from the pressed keys. This way of handling "polyphony" en
 amount of grains (and thus the density of the sound) doesn't change when playing different amount of
 notes at once.
 As a side effect low settings for the density control and medium setting for the duration result
-in randomly arpeggiated grains and high values for density result in a very full chord sound.
+in randomly arpeggiated grains and high values for density result in a very full chord sound
 
 ### Envelope
 Rather than implementing a specific kind of envelope (like a hanning or cosine window) standard for

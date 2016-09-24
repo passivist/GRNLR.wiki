@@ -52,7 +52,7 @@ The next two functions
 void prepareToPlay (double sampleRate, int samplesPerBlock) override;
 void releaseResources() override;
 ```
-are executed whenever there is a change the audio configuration (for example on the start of the program or when switching audio devices) or when audio shuts down. They handle setting correct values for the samplingrate or the blocksize or releasing resources like loaded samples when the programm shuts down.
+are executed whenever there is a change the audio configuration (for example on the start of the program or when switching audio devices) or when audio shuts down. They handle setting correct values for the sampling rate and block size or releasing resources like loaded samples when the program shuts down.
 
 Something you might have noticed is the keyword `override` at the end of the function declaration. This tells us that the function is overriding a [virtual function](http://en.cppreference.com/w/cpp/language/virtual) declared a class this class inherits from. For me this the source for a lot of frustrating compiler errors and failing builds because most classes you can inherit from in JUCE have some virtual functions that you have to implement.
 
