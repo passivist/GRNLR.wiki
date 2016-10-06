@@ -38,6 +38,7 @@ Before the class is declared we find some statements at the top:
 
 #include "../JuceLibraryCode/JuceHeader.h"
 ```
+
 The first statements are so called *Header Guards* they assure that the file is not included more than once. At the end of the file the `#ifndef` block is closed with `#endif`.
 
 The first two functions in our class are the *constructor* and the *deconstructor*:
@@ -83,3 +84,5 @@ void paint (Graphics&) override;
 void resized() override;
 ```
 The `paint` function handles the drawing of the GUI. The `resized` function is called whenever the window of the application is resized or opened. In this function we will set the position for all the GUI elements.
+
+Now that we have a grasp on the Structure of the JUCE project we can start to implement the [Sample Player]() 
