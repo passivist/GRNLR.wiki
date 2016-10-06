@@ -27,3 +27,23 @@ Finally we will initialize the variable `formatManager` in the constructor of th
 ``` C++
 formatManager.registerBasicFormats();
 ```
+
+## Loading the file
+Now we declare the function we will be loading the File with. In addition to loading the file into a `AudioSampleBuffer` the resulting buffer should also be made available to the `AudioProcessor` object. The function is a member of `AudioProcessorEditor` so we'll put the declaration in the header file for the class. The function will also have a `String` argument to pass the path of the audio file into:
+
+``` C++
+void loadAudioFile(String);
+```
+
+We'll put the definition of the function in the `.cpp` file for the `AudioProcessorEditor` Class:
+
+``` C++
+void GrrnlrrAudioProcessorEditor::loadAudioFile(String path)
+{
+
+}
+```
+
+Here we can see some properties of the function:
+- the function is [`void`]() it produces no return values
+-

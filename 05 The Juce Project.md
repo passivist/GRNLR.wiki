@@ -85,4 +85,4 @@ void resized() override;
 ```
 The `paint` function handles the drawing of the GUI. The `resized` function is called whenever the window of the application is resized or opened. In this function we will set the position for all the GUI elements.
 
-Now that we have a grasp on the Structure of the JUCE project we can start to implement the [Sample Player]() 
+Now that we have a grasp on the structure of the JUCE project we can start to implement the [Sample Player]()
