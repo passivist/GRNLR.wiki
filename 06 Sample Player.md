@@ -1,6 +1,6 @@
 # Sample Player
 ## Warning
-During the developement process it is very likely that you will make mistakes which can lead to very high levels of unwanted noise and direct current! Be sure to protect your ears and your hardware by choosing a very low listening level and don't use too expensive equipment (High levels of DC can damage your loudspeakers and amplifiers)! I personally often used headphones but didn't put them on to check if there was any unexpected behavior before I switched on my studio monitors. Also I often used my laptops internal speakers in the early stages of development when I wasn't sure what exactly was going on.
+During the development process it is very likely that you will make mistakes which can lead to very high levels of unwanted noise and direct current! Be sure to protect your ears and your hardware by choosing a very low listening level and don't use too expensive equipment (High levels of DC can damage your loudspeakers and amplifiers)! I personally often used headphones but didn't put them on to check if there was any unexpected behavior before I switched on my studio monitors. Also I often used my laptops internal speakers in the early stages of development when I wasn't sure what exactly was going on.
 
 ## Before we start
 To check if JUCE is setup correctly we should first compile the project and then open it in the [JUCE Plugin-Host](https://www.juce.com/doc/tutorial_create_projucer_basic_plugin). This should look something like this:
@@ -46,4 +46,17 @@ void GrrnlrrAudioProcessorEditor::loadAudioFile(String path)
 
 Here we can see some properties of the function:
 - the function is [`void`]() it produces no return values
--
+- the function is a member of `GrrnlrrAudioProcessorEditor` our AudioProcessorEditor class
+- the function takes an argument `path` of type `String`
+
+In the function body we declare a variable which will hold information about the audio file we are trying to load:
+
+```C++
+const File file (path);
+```
+
+We don't want the variable to change after we define it so we make the variable [`const`](http://www.learncpp.com/cpp-tutorial/2-9-symbolic-constants-and-the-const-keyword/) which disallows just that. For loading the contents of a file into a buffer we need to find out some of it's properties most notably it's length and number of channels. Most of these properties can be accessed with the `AudioFormatManager` class we introduced earlier. We use the `AudioFormatManager` too create a pointer to an object of another class the `AudioFormatReader`. The `AudioFormatReader` is used to read the contents of a specific audio format the information of which is provided by the `AudioFormatManager`:
+
+```C++
+ScopedPointer<AudioFormatReader> reader(formatManager.createReaderFor(file));
+```
