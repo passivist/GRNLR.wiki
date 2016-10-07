@@ -67,7 +67,7 @@ Next we'll define a pointer to an `AudioSampleBuffer` which has the length and c
 ScopedPointer<AudioSampleBuffer> newBuffer = new AudioSampleBuffer(reader->numChannels, reader->lengthInSamples);
 ```
 
-The -> is a useful access specifier that allows us to access the object reader is pointing to in a clean way <sup>[2](#->)</sup>.
+The -> is a useful access specifier that allows us to access the object reader is pointing to in a clean way <sup>[2](#arrow)</sup>.
 
 Finally we read all the samples in the audio file into the `AudioSampleBuffer`:
 ```C++
@@ -100,7 +100,7 @@ The program should compile at this point and print the number of samples in your
 ___
 <a name="::">1</a>: As specified by the `::` 'scope qualifier'. Which means: `loadAudioFile` is in the scope of class `GrrnlrrAudioProcessorEditor`
 
-<a name="->">2</a>: In this situation we want to access a member of the object reader is pointing to. For that to work correctly we first have to dereference the object reader is pointing to and then access this object. Verbosely we might write `(*reader).numChannels`. `->` is just a shorthand for that.
+<a name="arrow">2</a>: In this situation we want to access a member of the object reader is pointing to. For that to work correctly we first have to dereference the object reader is pointing to and then access this object. Verbosely we might write `(*reader).numChannels`. `->` is just a shorthand for that.
 
 <a name="buffer">3</a>: Of course you'll need to substitute the path in my example for a suitable path to a audio file on your system.
 
