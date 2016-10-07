@@ -1,0 +1,54 @@
+# Sample Management
+Now that we know loading and playing of audio works in principle we can think a bit about making the process more robust and flexible. In this chapter some concepts such as classes, threads and thread-safe techniques are introduced. This chapter is based on this [tutorial](https://www.juce.com/doc/tutorial_looping_audio_sample_buffer_advanced) which I used to learn how to make loading sound files work in the plugin.
+
+Before we get into rewriting the loading functions we'll start by doing a preliminary exercise on writing [classes](http://www.learncpp.com/cpp-tutorial/82-classes-and-class-members/): the encapsulation of our processing function in a custom class. This class will be called `Grain` and over the next few chapters we will fill it with all the functionality we'll eventually need to do granular synthesis.
+
+Classes are blueprints for [objects](https://en.wikipedia.org/wiki/Object_(computer_science)) and are made up of member variables (or attributes) and member functions (or methods). Our `Grain` class will encapsulate all the variables and functions that are necessary to play a single grain.
+
+## Grain Class
+The `Grain` class will live in it's own header file so it's a little easier to read and reuse. New files are best added to the project with the Projucer:
+
+![adding header](http://raffaelseyfried.de/GRNLR/SamplePlayer/adding_header.png)
+
+You need to re-save the Projucer project for the file to appear in your IDE.
+Now we need to add a `include` statement to the file "PluginProcessor.h":
+```C++
+#include "Grain.h"
+```
+
+When implementing a class it is always a good idea to take a moment and think about what information should be stored in that class. For now it will just be one function which takes two buffers as arguments and writes a sample at a specific position (which is also passed as an argument) from one buffer into the other. We could also imagine the class holding it's own information about the position from which to read but for reasons that we will go into in the next chapter I implemented the plugin with a "global" position from which everything derives.
+
+Starting out our `Grain` class will look like this:
+```C++
+class Grain
+{
+// [1]
+public:
+    Grain(){};
+    ~Grain(){};
+    [2.1]
+    void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, int numChannels, int blockNumSamples, int fileNumSamples, int time)
+    {
+        // [2.2]
+        for(int channel=0; channel<numChannels; ++channel){
+            float* channelData = currentBlock.getWritePointer(channel);
+            const float* fileData = fileBuffer.getReadPointer(channel%fileBuffer.getNumChannels());
+            
+            // [2.3]
+            channelData[time%blockNumSamples] = fileData[time%fileNumSamples];
+        }
+    }
+};
+```
+
+1. At the top of the class we see the access specifier `public` and the (empty) constructor and deconstructor.
+2. This is the `process` member function. It is basically the `processBlock` function we wrote at the end of the last chapter with some changes:
+  1. The function now takes a few more arguments:
+    - The `AudioSampleBuffer` is now called `currentBlock` to make the code more readable.
+    - The second argument is a reference to a second buffer, here we will pass the buffer that holds  the data in our sound file in.
+    - We also have arguments for the number of channels and the number of samples in the block and in the loaded file. This function will be executed every sample (and later more than once for every sample). We don't expect these values to change much so we pass them in.
+    - the last argument is an integer called `time` from which we will derive the position to read from.
+  2. We are now only iterating over the channels because the function will be called every sample from the `processBlock` function in the `AudioProcessor`.
+  3. We are now using the function argument `time` instead of the `filePosition` variable.
+
+## Changes to the AudioProcessor
