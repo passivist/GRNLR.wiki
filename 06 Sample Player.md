@@ -67,7 +67,7 @@ Next we'll define a pointer to an `AudioSampleBuffer` which has the length and c
 ScopedPointer<AudioSampleBuffer> newBuffer = new AudioSampleBuffer(reader->numChannels, reader->lengthInSamples);
 ```
 
-The -> is a useful access specifier that allows us to access the object reader is pointing to in a clean way <sup>[2](#arrow)</sup>.
+The -> is a useful [access specifier](http://en.cppreference.com/w/cpp/language/operator_member_access) that allows us to access the object reader is pointing to in a clean way <sup>[2](#arrow)</sup>.
 
 Finally we read all the samples in the audio file into the `AudioSampleBuffer`:
 ```C++
@@ -104,4 +104,5 @@ ___
 
 <a name="buffer">3</a>: Of course you'll need to substitute the path in my example for a suitable path to a audio file on your system.
 
-## Playing the Buffer
+## Playing the buffer
+Let's take a closer look at the `processBlock` function now. As discussed to in the previous chapter the  `processBlock` function takes a reference to an `AudioSampleBuffer` as an argument. This buffer represents the current audio block and after execution of the function is passed to the soundcard. Our goal now is to fill the buffer that is passed in every block with the right samples from our soundfile.
