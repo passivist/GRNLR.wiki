@@ -26,7 +26,7 @@ class Grain
 public:
     Grain(){};
     ~Grain(){};
-    [2.1]
+    // [2.1]
     void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, int numChannels, int blockNumSamples, int fileNumSamples, int time)
     {
         // [2.2]
@@ -52,3 +52,69 @@ public:
   3. We are now using the function argument `time` instead of the `filePosition` variable.
 
 ## Changes to the AudioProcessor
+First we'll delete the `filePosition` variable and substitute it with new variable `int time` in the header of the `PluginProcessor` class and declare a variable `Grain grain`. Both of these variables are then defined in the `PluginProcessor` constructor:
+
+```C++
+GrrnlrrAudioProcessor::GrrnlrrAudioProcessor()
+{
+    time = 0;
+    Grain grain = *new Grain();
+}
+```
+
+Our updated `processBlock` function looks like this:
+``` C++
+void GrrnlrrAudioProcessor::processBlock (AudioSampleBuffer& buffer, MidiBuffer& midiMessages)
+{
+    const int numSamplesInBlock = buffer.getNumSamples();
+    const int numSamplesInFile  = fileBuffer.getNumSamples();
+    
+    for (int i = getTotalNumInputChannels(); i < getTotalNumOutputChannels(); ++i)
+        buffer.clear (i, 0, buffer.getNumSamples());
+    
+    // return from the function if there's nothing in our buffer
+    if(fileBuffer.getNumSamples() == 0) return;
+    
+    for (int i=0; i<numSamplesInBlock; ++i){
+        grain.process(buffer, fileBuffer, buffer.getNumChannels(), numSamplesInBlock, numSamplesInFile, time); // [1]
+        ++time; // [2]
+    }
+}
+```
+
+1. We here access the member function `process` of the grain object that we just wrote.
+2. We increment the time by 1 every sample.
+
+At this point one should once again compile and test if everything works!
+
+## Threads
+[Threads](https://en.wikipedia.org/wiki/Thread_(computing)) allow the simultaneous execution of two processes on the same CPU. Our program as it is implemented right now will be blocked for the duration of loading the sound file. This can be quite long depending on the size of the file and the speed of the system. In general we want to avoid this kind of behavior we want the user to still be able to interact with the GUI while loading the file for example. It is sensible to run the function that is doing the loading on a different background thread.
+
+In JUCE the objects `AudioProcessor` and `AudioProcessorEditor` are already running on two seperate threads (called the audio and the messaging-thread) already. We can also implement a background thread on each of these objects by making the class inherit from the `Thread` class. For loading the buffer we will implement a background thread for the `AudioProcessorEditor` object. We do that by adding `Thread` to the list of classes `AudioProcessorEditor` inherits from:
+
+```C++
+class GrrnlrrAudioProcessorEditor  : public AudioProcessorEditor,
+                                     public Thread
+```
+
+As discussed before we sometimes have to implement virtual functions when we inherit from a class. To find out which functions we can take a look at the file with the class definition for `Thread`. All the definitions for the JUCE classes live in the 'modules' folder in the JUCE directory. This particular file can be found at `modules/juce_core/library`. A lot of IDEs also have a feature look up definitions for classes:
+
+![jump to definition xcode](http://raffaelseyfried.de/GRNLR/SamplePlayer/jump_to_definition_mac.png)
+
+This is some of the information we find in the file 'thread.h':
+
+```C++
+/**
+    Encapsulates a thread.
+
+    Subclasses derive from Thread and implement the run() method, in which they
+    do their business. The thread can then be started with the startThread() method
+    and controlled with various other methods.
+
+    This class also contains some thread-related static methods, such
+    as sleep(), yield(), getCurrentThreadId() etc.
+
+    @see CriticalSection, WaitableEvent, Process, ThreadWithProgressWindow,
+         MessageManagerLock
+*/
+```  
