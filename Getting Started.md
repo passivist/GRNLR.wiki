@@ -3,8 +3,6 @@ This [tutorial](https://github.com/passivist/GRNLR/wiki) assumes that you have n
 
 Some knowledge in digital audio might come in handy but I'll try to keep the technical details as sparse and simple as possible.
 
-You can read about [getting started here](https://github.com/passivist/GRNLR/wiki/01-Getting-Started)
-
 ## About granular synthesis
 Granular synthesis is a form of sound synthesis in which very short sounds called grains are arranged into a more or less continuous stream of sound. The notion of discrete sound particles was first introduced by Dennis Gabor (1900 - 1979) in an attempt to devise a way to analyze sound. The first musical works working with the technique were composed by Iannis Xenakis (1922 - 2001) influencing composers like Horacio Vaggione or Curtis Roads.
 
@@ -20,4 +18,4 @@ Because I started out with a working prototype that had all the features that I 
 
 For me this platform was SuperCollider. I have implemented granular synthesizers in PureData and MAX but chose SuperCollider for it's flexibility and because I suspected it being a little easier to port to JUCE. SuperCollider is text-based so for me the path to C++ seemed to be a bit shorter. In hindsight this was only true for some of the very high level functions. A much more important advantage was that SuperCollider is open source. Because of that I was able to look at solutions to some programming and signal processing related problems I had no immediate solutions to. Looking into the SuperCollider source was especially helpful when implementing the grain envelope.
 
-So let's talk a bit about [the prototype](https://github.com/passivist/GRNLR/wiki/03-The-Prototype) and what I wanted to accomplish with it before getting into the C++ / JUCE implementation.
+So let's talk a bit about [the prototype in the next chapter](https://github.com/passivist/GRNLR/wiki/The-Prototype) and what I wanted to accomplish with it before getting into the C++ / JUCE implementation.

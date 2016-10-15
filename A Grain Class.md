@@ -1,0 +1,84 @@
+## Grain Class
+The `Grain` class will live in it's own header file so it's a little easier to read and reuse. New files are best added to the project with the Projucer:
+
+![adding header](http://raffaelseyfried.de/GRNLR/SamplePlayer/adding_header.png)
+
+You need to re-save the Projucer project for the file to appear in your IDE.
+Now we need to add a `include` statement to the file "PluginProcessor.h":
+```C++
+#include "Grain.h"
+```
+
+When implementing a class it is always a good idea to take a moment and think about what information should be stored in that class. For now it will just be one function which takes two buffers as arguments and writes a sample at a specific position (which is also passed as an argument) from one buffer into the other. We could also imagine the class holding it's own information about the position from which to read but for reasons that we will go into in the next chapter I implemented the plugin with a "global" position from which everything derives.
+
+Starting out our `Grain` class will look like this:
+```C++
+class Grain
+{
+// [1]
+public:
+    Grain(){};
+    ~Grain(){};
+    // [2.1]
+    void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, int numChannels, int blockNumSamples, int fileNumSamples, int time)
+    {
+        // [2.2]
+        for(int channel=0; channel<numChannels; ++channel){
+            float* channelData = currentBlock.getWritePointer(channel);
+            const float* fileData = fileBuffer.getReadPointer(channel%fileBuffer.getNumChannels());
+            
+            // [2.3]
+            channelData[time%blockNumSamples] = fileData[time%fileNumSamples];
+        }
+    }
+};
+```
+
+1. At the top of the class we see the access specifier `public` and the (empty) constructor and deconstructor.
+2. This is the `process` member function. It is basically the `processBlock` function we wrote at the end of the last chapter with some changes:
+  1. The function now takes a few more arguments:
+    - The `AudioSampleBuffer` is now called `currentBlock` to make the code more readable.
+    - The second argument is a reference to a second buffer, here we will pass the buffer that holds  the data in our sound file in.
+    - We also have arguments for the number of channels and the number of samples in the block and in the loaded file. This function will be executed every sample (and later more than once for every sample). We don't expect these values to change much so we pass them in.
+    - the last argument is an integer called `time` from which we will derive the position to read from.
+  2. We are now only iterating over the channels because the function will be called every sample from the `processBlock` function in the `AudioProcessor`.
+  3. We are now using the function argument `time` instead of the `filePosition` variable.
+
+## Changes to the AudioProcessor
+First we'll delete the `filePosition` variable and substitute it with new variable `int time` in the header of the `PluginProcessor` class and declare a variable `Grain grain`. Both of these variables are then defined in the `PluginProcessor` constructor:
+
+```C++
+GrrnlrrAudioProcessor::GrrnlrrAudioProcessor()
+{
+    time = 0;
+    Grain grain = *new Grain();
+}
+```
+
+Our updated `processBlock` function looks like this:
+
+``` C++
+void GrrnlrrAudioProcessor::processBlock (AudioSampleBuffer& buffer, MidiBuffer& midiMessages)
+{
+    const int numSamplesInBlock = buffer.getNumSamples();
+    const int numSamplesInFile  = fileBuffer.getNumSamples();
+    
+    for (int i = getTotalNumInputChannels(); i < getTotalNumOutputChannels(); ++i)
+        buffer.clear (i, 0, buffer.getNumSamples());
+    
+    // return from the function if there's nothing in our buffer
+    if(fileBuffer.getNumSamples() == 0) return;
+    
+    for (int i=0; i<numSamplesInBlock; ++i){
+        grain.process(buffer, fileBuffer, buffer.getNumChannels(), numSamplesInBlock, numSamplesInFile, time); // [1]
+        ++time; // [2]
+    }
+}
+```
+
+1. We here access the member function `process` of the grain object that we just wrote.
+2. We increment the time by 1 every sample.
+
+At this point one should once again compile and test if everything works!
+
+Next we will implement [Threads](https://github.com/passivist/GRNLR/wiki/Threads).

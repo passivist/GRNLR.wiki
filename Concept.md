@@ -58,3 +58,5 @@ Here are some examples of different envelope settings and their resulting envelo
 
 ### Amplitude
 The Amplitude can be set for all future grains via the volume control or randomized resulting in a rougher more disjointed sound.
+
+Now that we have a grasp of the functionality and parameters of the instrument we can have a look at the [JUCE Project](https://github.com/passivist/GRNLR/wiki/The-Juce-Project)
