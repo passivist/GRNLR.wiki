@@ -91,4 +91,4 @@ void GrrnlrrAudioProcessorEditor::run()
 
 The exclamation mark (!) is a logical negation, changing true to false and false to true for boolean values. In this case it negates the bool `threadShouldExit` returns. So while the thread should *not* exit the run functions loops. The `wait(int)` causes the thread from which the function is called to wait for the time in millisecond specified by the first argument.
 
-Thread Safe Sample Management](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management)
+[Thread Safe Sample Management](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management)
