@@ -171,4 +171,7 @@ A few things are happening at once here. First we make a local (to the scope of 
 
 Large changes like this affecting multiple places in the program are always more error prone. We have to change many things before the program can compile again and we can test it. A strategy that has worked well for me in these situations was when something went wrong to first pin-point exactly where the failure was happening. I started by backtracking my steps and commenting out the code I had just written. When the program would compile and run again (with limited functionality) I would add the functions back in one by one until the error would start to happen again. Knowing where the error is happening is often (more than) half the battle here.
 
-Next we will create [a button](https://github.com/passivist/GRNLR/wiki/First-Button) for choosing a arbitrary file to load.
+Next we will create a button for choosing a arbitrary file to load.
+
+[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Threads)
+[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/First-Button)

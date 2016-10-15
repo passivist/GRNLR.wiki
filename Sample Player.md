@@ -28,4 +28,7 @@ Finally we will initialize the variable `formatManager` in the constructor of th
 formatManager.registerBasicFormats();
 ```
 
-Next we implement a function for [loading the file](https://github.com/passivist/GRNLR/wiki/Loading-the-File)
+Next we implement a function for loading a file into a buffer.
+
+[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/The-Juce-Project)
+[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Loading-the-File)

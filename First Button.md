@@ -78,7 +78,10 @@ If the user has chosen a file we first create a `File` object that holds the res
 
 When we compile the plugin now we should be able to load sound files via a file dialogue. Additionally we have learned valuable techniques for extending our program.
 
-In the next chapter we will implement basic a basic [scheduling](https://github.com/passivist/GRNLR/wiki/Scheduling) algorithm for triggering multiple grains. 
+In the next chapter we will implement basic a basic scheduling algorithm for triggering multiple grains.
+
+[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management)
+[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Scheduling)
 
 ___
 <a name="this">1</a>: The function `addListener` expects a pointer to an object of type `ButtonListener` as an argument. The keyword `this` is a reference to object from which `this` is called. In our case `this` is our `AudioProcessorEditor` object. Since we `AudioProcessorEditor` inherits from `Button::Listener` `AudioProcessorEditor` is of type `ButtonListener`. In this way the `Button` object is bound to our `AudioProcessorEditor` object.

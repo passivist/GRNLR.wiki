@@ -19,3 +19,6 @@ Because I started out with a working prototype that had all the features that I 
 For me this platform was SuperCollider. I have implemented granular synthesizers in PureData and MAX but chose SuperCollider for it's flexibility and because I suspected it being a little easier to port to JUCE. SuperCollider is text-based so for me the path to C++ seemed to be a bit shorter. In hindsight this was only true for some of the very high level functions. A much more important advantage was that SuperCollider is open source. Because of that I was able to look at solutions to some programming and signal processing related problems I had no immediate solutions to. Looking into the SuperCollider source was especially helpful when implementing the grain envelope.
 
 So let's talk a bit about [the prototype in the next chapter](https://github.com/passivist/GRNLR/wiki/The-Prototype) and what I wanted to accomplish with it before getting into the C++ / JUCE implementation.
+
+[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Home)
+[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/The-Prototype)

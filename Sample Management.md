@@ -5,4 +5,5 @@ Before we get into rewriting the loading functions we'll start by doing a prelim
 
 Classes are blueprints for [objects](https://en.wikipedia.org/wiki/Object_(computer_science)) and are made up of member variables (or attributes) and member functions (or methods). Our `Grain` class will encapsulate all the variables and functions that are necessary to play a single grain.
 
-[A Grain Class](https://github.com/passivist/GRNLR/wiki/A-Grain-Class)
+[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Playing-the-Buffer)
+[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/A-Grain-Class)

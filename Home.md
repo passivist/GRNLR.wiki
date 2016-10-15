@@ -13,3 +13,5 @@
   - [Thread Safe Sample Management](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management)
   - [First Button](https://github.com/passivist/GRNLR/wiki/First-Button)
 7. [Scheduling](https://github.com/passivist/GRNLR/wiki/Scheduling)
+
+[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Getting-Started)
