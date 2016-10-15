@@ -20,5 +20,5 @@ For me this platform was SuperCollider. I have implemented granular synthesizers
 
 So let's talk a bit about [the prototype in the next chapter](https://github.com/passivist/GRNLR/wiki/The-Prototype) and what I wanted to accomplish with it before getting into the C++ / JUCE implementation.
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Home)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/The-Prototype)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Home)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/The-Prototype)

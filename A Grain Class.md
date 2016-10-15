@@ -83,5 +83,5 @@ At this point one should once again compile and test if everything works!
 
 Next we will implement [Threads](https://github.com/passivist/GRNLR/wiki/Threads).
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Sample-Management)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Threads)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Sample-Management)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Threads)

@@ -12,5 +12,5 @@ The prototype is split into four files: `INIT_GRNLR.scd, GRNLR_GUI.scd, GRNLR_EN
 
 `GRNLR_ENGINE.scd` contains the main routine (a `Tdef` or *Task definition* which is basically a named routine). This routine is responsible for getting the values of all the GUI elements and other variables and triggering grains with those values. Later in the file the handling of MIDI data is defined.
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Getting-Started)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Concept)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Getting-Started)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Concept)

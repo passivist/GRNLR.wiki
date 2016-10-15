@@ -48,7 +48,7 @@ At this point we should compile again and see if everything is working. Once we 
 
 This is still a pretty useless plugin. It only loads a sound file at a hardcoded path and plays it looping forever. In the next chapter we will extent the functionality of the plugin by implementing a way to load arbitrary sound files.
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Loading-the-File)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Sample-Management)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Loading-the-File)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Sample-Management)
 ___
 <a name="oneliner">1</a>: Note that we don't need to put brackets ("{}") around the body of if/else/while or for statements if the body is just one line long.

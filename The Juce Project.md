@@ -87,5 +87,5 @@ The `paint` function handles the drawing of the GUI. The `resized` function is c
 
 Now that we have a grasp on the structure of the JUCE project we can start to implement the [Sample Player](https://github.com/passivist/GRNLR/wiki/Sample-Player)
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Concept)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Sample-Player)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Concept)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Sample-Player)

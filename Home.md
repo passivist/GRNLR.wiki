@@ -14,4 +14,4 @@
   - [First Button](https://github.com/passivist/GRNLR/wiki/First-Button)
 7. [Scheduling](https://github.com/passivist/GRNLR/wiki/Scheduling)
 
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Getting-Started)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Getting-Started)

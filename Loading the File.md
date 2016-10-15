@@ -69,8 +69,8 @@ The program should compile at this point and print the number of samples in your
 
 Next we work on playing the buffer.
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/SamplePlayer)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Playing-the-Buffer)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/SamplePlayer)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Playing-the-Buffer)
 
 ___
 <a name="::">1</a>: As specified by the `::` 'scope qualifier'. Which means: `loadAudioFile` is in the scope of class `GrrnlrrAudioProcessorEditor`

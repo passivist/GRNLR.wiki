@@ -30,5 +30,5 @@ formatManager.registerBasicFormats();
 
 Next we implement a function for loading a file into a buffer.
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/The-Juce-Project)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Loading-the-File)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/The-Juce-Project)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Loading-the-File)

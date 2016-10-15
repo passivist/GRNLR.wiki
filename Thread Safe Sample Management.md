@@ -173,5 +173,5 @@ Large changes like this affecting multiple places in the program are always more
 
 Next we will create a button for choosing a arbitrary file to load.
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Threads)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/First-Button)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Threads)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/First-Button)

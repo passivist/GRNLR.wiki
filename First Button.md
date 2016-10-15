@@ -80,8 +80,8 @@ When we compile the plugin now we should be able to load sound files via a file 
 
 In the next chapter we will implement basic a basic scheduling algorithm for triggering multiple grains.
 
-[[<<< last Chapter]](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management)
-[[next Chapter >>>]](https://github.com/passivist/GRNLR/wiki/Scheduling)
+[<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Scheduling)
 
 ___
 <a name="this">1</a>: The function `addListener` expects a pointer to an object of type `ButtonListener` as an argument. The keyword `this` is a reference to object from which `this` is called. In our case `this` is our `AudioProcessorEditor` object. Since we `AudioProcessorEditor` inherits from `Button::Listener` `AudioProcessorEditor` is of type `ButtonListener`. In this way the `Button` object is bound to our `AudioProcessorEditor` object.
