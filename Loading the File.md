@@ -67,7 +67,7 @@ loadSample(path);
 
 The program should compile at this point and print the number of samples in your buffer <sup>[3](#sample)</sup>.
 
-Next we work on playing the buffer.
+Next we will work on playing the buffer.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/SamplePlayer)
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Playing-the-Buffer)

@@ -45,10 +45,10 @@ public:
   3. We are now using the function argument `time` instead of the `filePosition` variable.
 
 ## Changes to the AudioProcessor
-First we'll delete the `filePosition` variable and substitute it with new variable `int time` in the header of the `PluginProcessor` class and declare a variable `Grain grain`. Both of these variables are then defined in the `PluginProcessor` constructor:
+First we'll delete the `filePosition` variable and substitute it with new variable `int time` in the header of the `AudioProcessor` class we will also assign time the value `0` in the construcor of the class. We must also make sure we initialize our grain variable in the constructors initialization list:
 
 ```C++
-GrrnlrrAudioProcessor::GrrnlrrAudioProcessor()
+GrrnlrrAudioProcessor::GrrnlrrAudioProcessor() : grain(Grain())
 {
     time = 0;
     Grain grain = *new Grain();
@@ -81,7 +81,7 @@ void GrrnlrrAudioProcessor::processBlock (AudioSampleBuffer& buffer, MidiBuffer&
 
 At this point one should once again compile and test if everything works!
 
-Next we will implement [Threads](https://github.com/passivist/GRNLR/wiki/Threads).
+Next we will implement threads.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Sample-Management)
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Threads)
