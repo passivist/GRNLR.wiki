@@ -43,7 +43,7 @@ void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, in
 
 For this we define a integer 'position' that offsets the global time by the value in samples. We now use this 'position' variable to index into our buffer. This will assure that the grain will start playing the buffer from `startPosition` no matter how far we schedule it into the future.
 
-Then we delete our 'grain' from the `AudioProcessor` variable instead declaring a array called grainStack. Note that this is a `Array` class defined in the JUCE framework that is different from the `std::Array` or the C-style `Array` classes. Most notably it allows adding and removing of elements much like the `vector` but also sorting of the array and other useful features.
+Then we delete our 'grain' from the `AudioProcessor` variable instead declaring a array called grainStack. Note that this is a `Array` class defined in the JUCE framework that is different from the `std::array` or the C-style `Array` classes. Most notably it allows adding and removing of elements much like the `vector` but also sorting of the array and other useful features.
 
 The type of object that we want the array to hold is supplied in the declaration:
 ```C++
@@ -61,7 +61,7 @@ Here we see that add a new `Grain` object with the values for onset and length o
 Also we have to some changes to the `processBlock` function:
 ```C++   
   // [...]
-  Array<Grain> localStack = grainStack; // [1]
+  const Array<Grain> localStack = grainStack; // [1]
 
   // [2]
   for (int i = 0; i < numSamplesInBlock; ++i) {
@@ -75,10 +75,10 @@ Also we have to some changes to the `processBlock` function:
   // [...]
 ```
 
-1. We make a copy of the grainStack so when we add and delete grains we don't cause undefined behavior.
+1. We make a copy of the grainStack so when we add and delete grains we don't cause undefined behavior. This array will be const because we don't want it to change. If it is changed we will get a much more readable error than when causing undefined behavior
 2. Here we first check if the time is greater then the onset (start time) of the grain, and afterwards if the time is not greater than the time the grain starts added to its length. If thats both the case we process the grain in `localStack`.
 
 In the next chapter we will implement a scheduling loop that will trigger grains with a random value for `startPosition`.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Scheduling)
-[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Scheduling-Loop)

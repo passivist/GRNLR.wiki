@@ -15,6 +15,7 @@ The header files declare two [classes](http://www.cplusplus.com/doc/tutorial/cla
 * `GrnlrAudioProcessorEditor`
 
 The projucer creates the files as such that the classes are named `*NameOfProject*AudioProcessor` and `*NameOfProject*AudioProcessorEditor` respectively.
+From now on I will be calling these classes `PluginAudioProcessor` and `PluginAudioProcessor` for brevity.
 
 These two classes implement all the main functionality of the plugin: the `GrnlrAudioProcessor` class handles all processing of audio or midi and the `GrnlrAudioProcessorEditor` class everything concerning GUI and user interaction.
 

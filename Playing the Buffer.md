@@ -1,5 +1,5 @@
 ## Playing the buffer
-Let's take a closer look at the `processBlock` function now. As discussed to in the previous chapter the  `processBlock` function takes a reference to an `AudioSampleBuffer` as an argument. This buffer represents the current audio block and after execution of the function is passed to the soundcard. Our goal now is to fill the buffer that is passed in every block with the right samples from our sound file.
+Let's take a closer look at the `processBlock` function now. As discussed to in the previous chapter the  `processBlock` function takes a reference to an `AudioSampleBuffer` as an argument. This buffer represents the current audio block and after execution of the function is passed to the sound card. Our goal now is to fill the buffer that is passed in every block with the right samples from our sound file.
 
 ```C++
 const int numSamplesInBlock = buffer.getNumSamples(); // [1]
