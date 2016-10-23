@@ -167,4 +167,4 @@ void GrrnlrrAudioProcessor::run()
 
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Make-Grains-End)
-[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Extending-the-Grain-Class)

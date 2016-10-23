@@ -14,5 +14,11 @@
   - [First Button](https://github.com/passivist/GRNLR/wiki/First-Button)
 7. [Scheduling](https://github.com/passivist/GRNLR/wiki/Scheduling)
   - [Make Grains End](https://github.com/passivist/GRNLR/wiki/Make-Grains-End)
+  - [Scheduling Loop](https://github.com/passivist/GRNLR/wiki/Scheduling-Loop)
+8. [Extending the Grain Class](https://github.com/passivist/GRNLR/wiki/Extending-the-Grain-Class)
+  - [Variable Grain Window](https://github.com/passivist/GRNLR/wiki/Variable-Grain-Envelope)
+  - [Reversing Grains](https://github.com/passivist/GRNLR/wiki/)
+  - [Transposition](https://github.com/passivist/GRNLR/wiki/)
+  - [Panning](https://github.com/passivist/GRNLR/wiki/)
 
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Getting-Started)
