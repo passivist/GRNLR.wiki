@@ -133,4 +133,4 @@ float envelope (int time)
 This code looks much more complicated then the previous version. But it's really not much more complicated just a bit verbose. In addition to checking in which envelope segment we are we also check if the absolute (`std::abs()`) value of `envCurve` is great enough that it makes sense to spend the extra computing power on calculating the curve. If the value is too small the resulting envelope would be linear so we just calculate that. If the value is indeed large enough we calculate the curved segment.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Extending-the-Grain-Class)
-[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Transposition)
