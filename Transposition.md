@@ -51,9 +51,9 @@ void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, in
 
     // [3]
     float currentSample = fileData[iPosition + startPosition % fileNumSamples];
-    float a = fileData[iPosition + startPosition - 3 % fileNumSamples];
-    float b = fileData[iPosition + startPosition - 2 % fileNumSamples];
-    float c = fileData[iPosition + startPosition - 1 % fileNumSamples];
+    float a = fileData[(iPosition + startPosition) - 3 % fileNumSamples];
+    float b = fileData[(iPosition + startPosition) - 2 % fileNumSamples];
+    float c = fileData[(iPosition + startPosition) - 1 % fileNumSamples];
 
     // [4]
     currentSample = cubicinterp(fracPos, a, b, c, currentSample);
