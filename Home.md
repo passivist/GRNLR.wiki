@@ -20,7 +20,6 @@
   - [Transposition](https://github.com/passivist/GRNLR/wiki/Transposition)
 9. [GUI](https://github.com/passivist/GRNLR/wiki/GUI)
   - [Sliders and Buttons](https://github.com/passivist/GRNLR/wiki/Sliders-and-Buttons)
-  - [Waveform Display](https://github.com/passivist/GRNLR/wiki/Waveform-Display)
-  - [Persistance](https://github.com/passivist/GRNLR/wiki/Persistance)
+  - [Persistence](https://github.com/passivist/GRNLR/wiki/Persistence)
 
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Getting-Started)

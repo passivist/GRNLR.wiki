@@ -27,7 +27,7 @@ public:
         DBG (String ("Buffer named '") + name + "' destroyed");
     }
     
-    AudioSampleBuffer* getAudioSampleBuffer() // [3
+    AudioSampleBuffer* getAudioSampleBuffer() // [3]
     {
         return &buffer;
     }

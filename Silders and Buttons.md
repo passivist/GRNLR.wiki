@@ -9,16 +9,18 @@ AudioParameterFloat* positionParam;
 GrrnlrrAudioProcessor::GrrnlrrAudioProcessor() : Thread("scheduling thread"),
                                                  positionParam(nullptr)
 {
+    addParameter(positionParam = new AudioParameterFloat("pos", "Position", 0.0f, 1.0f, 0.5f));
+
     time = 0;
     startThread();
-
-    addParameter(positionParam = new AudioParameterFloat("pos", "Position", 0.0f, 1.0f, 0.5f));
 }
 ```
 The constructor of `AudioParameterFloat` takes these arguments: a parameter ID `String`, a `String` for the name, the lowest and the highest value and a default value. We could also use a `NormalisableRange<type>(start, end, step, skew)` object this allows us to also set the mid point and step size of our parameter. If we would for example wanted a slider that had its mid point at 0.25 our code would look like this:
 ```C++
 addParameter(positionParam = new AudioParameterFloat("pos", "Position", NormalisableRange<float>(0.0f, 1.0f, 0.01f, 0.25f), 0.5f));
-``` 
+```
+
+Note that I moved the call to `startThread()` after the `addParameter` call. This is necessary because otherwise the parameters would be undefined in the `run` function, crashing the program.
 
 3. We can then point to the parameter when we want to use the value it contains, in this case the is inside the `run()` function of the PluginAudioProcessor:
 
@@ -178,7 +180,48 @@ If everything is set up correctly your plugin should look like this and the posi
 
 ![position slider](http://raffaelseyfried.de/GRNLR/GUI/positionSlider.png)
 
+### Randomisaton
+Next we want to add a parameter and GUI element for adding a random element to the grain position. For this we must first add another parameter to the plugin:
+```C++
+addParameter(randPosParam = new AudioParameterFloat("randPos", "Random Position", NormalisableRange<float>(0.0, 1.0, 0.01, 0.5), 0.0f));
+```
 
+We then add the parameter to the calculation of our position in the `run` function:
+```C++
+// [...]
+float randPosition = *randPosParam * (Random::getSystemRandom().nextFloat() - 0.5);
+int startPosition = (*positionParam + randPosition) * numSamples;
+startPosition = wrap(startPosition, 0, numSamples);
+// [...]
+```
+
+Here we first get a random floating point value between 0 and 1 from a JUCE function. We then subtract 0.5 so that the random value will now be between -0.5 and 0.5. Lastly we scale the value with the `randPosParam` so we can control the amount of randomness added to the position.
+
+After we have checked if everything is working we will add a knob to the GUI to control the parameter, we will also provide a label this time:
+
+```C++
+// [...]
+// Position:
+addAndMakeVisible(positionSlider = new ParameterSlider (*p.positionParam));
+positionSlider->setSliderStyle(Slider::LinearBar);
+positionSlider->setTextBoxStyle(Slider::NoTextBox, false, 0, 0);
+
+addAndMakeVisible(randPosLabel);
+randPosLabel.setText("Rand Pos", dontSendNotification);
+
+addAndMakeVisible(randPosSlider = new ParameterSlider (*p.randPosParam));
+randPosSlider->setSliderStyle(Slider::RotaryHorizontalVerticalDrag);
+randPosSlider->setTextBoxStyle(Slider::TextBoxBelow, false, 80, 20);
+// [...]
+```
+
+Here we can see some differences in how we can define GUI elements. The `Slider` class has a number of functions for setting its look and behavior. Where we set `positionSlider` to have the look `LinearBar` we set `randPosSlider` to be a rotary control that responds to both horizontal and vertical dragging. The `Label` class has a set of different functions for defining the look. I recommend having a look at the source of these classes to find our what settings are available.
+
+Here is how the plugin should look now:
+
+![randPosSlider](http://raffaelseyfried.de/GRNLR/GUI/randPosSlider.png)
+
+Before you progress to the final chapter you should add controls for the remaining parameters.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/GUI)
-[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Waveform-Display)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Persistence)
