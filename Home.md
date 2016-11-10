@@ -3,6 +3,8 @@
 1. [Getting Started](https://github.com/passivist/GRNLR/wiki/Getting-Started)
 2. [The Prototype](https://github.com/passivist/GRNLR/wiki/The-Prototype)
 3. [Concept](https://github.com/passivist/GRNLR/wiki/Concept)
+  - [Theory](https://github.com/passivist/GRNLR/wiki/Theory)
+  - [Parameters](https://github.com/passivist/GRNLR/wiki/Parameters)
 4. [The JUCE Project](https://github.com/passivist/GRNLR/wiki/The-Juce-Project)
 5. [Sample Player](https://github.com/passivist/GRNLR/wiki/Sample-Player)
   - [Loading the File](https://github.com/passivist/GRNLR/wiki/Loading-the-File)

@@ -1,9 +1,10 @@
 # Sample Player
 ## Warning
-During the development process it is very likely that you will make mistakes which can lead to very high levels of unwanted noise and direct current! Be sure to protect your ears and your hardware by choosing a very low listening level and don't use too expensive equipment (high levels of DC can damage your loudspeakers and amplifiers)! I personally often used headphones but didn't put them on to check if there was any unexpected behavior before I switched on my studio monitors. Also I often used my laptops internal speakers in the early stages of development when I wasn't sure what exactly was going on.
+During the development process it is very likely that you will make mistakes which can lead to very high levels of unwanted noise and DC! Be sure to protect your ears and your hardware by choosing a very low listening level and don't use too expensive equipment (high levels of DC can damage your loudspeakers and amplifiers)! I personally often used headphones but didn't put them on to check if there was any unexpected behavior before I switched on my studio monitors. Also I often used my laptops internal speakers in the early stages of development when I wasn't sure what exactly was going on.
 
 ## Before we start
-To check if JUCE is setup correctly we should first compile the project and then open it in the [JUCE Plugin-Host](https://www.juce.com/doc/tutorial_create_projucer_basic_plugin). This should look something like this:
+To check if JUCE is set up correctly we should compile the project and then open it in the [JUCE Plugin-Host](https://www.juce.com/doc/tutorial_create_projucer_basic_plugin). This should look something like this:
+
 ![Intial State](http://raffaelseyfried.de/GRNLR/SamplePlayer/Initial_State.png)
 
 ## Setup
@@ -28,7 +29,7 @@ Finally we will initialize the variable `formatManager` in the constructor of th
 formatManager.registerBasicFormats();
 ```
 
-Next we implement a function for loading a file into a buffer.
+Next we will implement a function for loading a file into a buffer.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/The-Juce-Project)
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Loading-the-File)
