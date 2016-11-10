@@ -27,7 +27,9 @@ Composition can be described (following Varèse's definition of music) as a proc
 ### About this Instrument
 This instrument cannot be described sufficiently without its environment. On its own it seems quite limited in some aspects. The interface is primitive offering only mouse input resulting in only being able to change one parameter at a time. Sonically it lacks filters and reverberation. But the instrument is designed to be used with a modern DAW in mind. The sonic tools it lacks can be easily added. For this one can use specialized effects of much better quality than I would have the time or skill to implement as part of the program. The interface can also be made vastly more usable with the augmentation of the DAW. Host automation let's the user write a detailed graphical score controlling all the parameters independently.
 
-Certain DAWs also allow for the addition of modulators like LFOs or Envelopes. Giving access to high level abstraction of the parameters. Ableton Live [Link] also allows the user to write his own interface augmentations in Max for Live. This makes more in depth parameter mappings possible that are open and easy to change not needing to be hardcoded in the instrument. [BILD Ableton Modulators]
+Certain DAWs also allow for the addition of modulators like LFOs or Envelopes. Giving access to high level abstraction of the parameters. [Ableton Live](https://www.ableton.com/) also allows the user to write his own interface augmentations in Max for Live. This makes more in depth parameter mappings possible that are open and easy to change not needing to be hardcoded in the instrument.
+
+![Modulators M4L](http://raffaelseyfried.de/GRNLR/Theory/External_Mapping_001.png)
 
 It is also possible to implement less conventional physical interfaces like gamepads or joysticks.  All of this can also be done loading the instrument directly into MAX.
 
@@ -62,11 +64,6 @@ ___
 <a name="Hunt">7</a>: Andy Hunt et al "The importance of parameter mapping in electronic instrument design"
 
 <a name="Harenberg">8</a>: Michael Harenberg "Virtuelle Instrumente im akustischen Cyberspace"
-
-
-
-
-\bibitem{Harenberg} Michael Harenberg "Virtuelle Instrumente im akustischen Cyberspace"
 
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Concept)
