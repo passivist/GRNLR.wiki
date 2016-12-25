@@ -22,7 +22,7 @@ Constraints on the user interaction define the terrain in the sonic space. Some 
 
 We can already see that the design of the instrument has significant effect on the practice of composition. A composition can only be realized in the sonic space defined by the used instruments. Moreover the composer also subjected to all the soft boundaries that influence her expression. Because of this the composer must be aware of this influence the instrument is having on her work and use that to her advantage. With this in mind the design and choice of instruments becomes part of the compositional process. When a composer uses an instrument in her composition she *imports* the sonic space that defines the instrument as well as the cultural connotations of the instrument into the work.
 
-A musical composition can be thought of being a framework of interconnected sonic spaces in which musical gestures are performed. For me the organization of these spaces is also an integral part of composition.  
+A musical composition can be thought of being a framework of interconnected sonic spaces in which musical gestures are performed. For me the organization of these spaces is also an integral part of composition. 
 
 
 ### About this Instrument
