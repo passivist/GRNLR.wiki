@@ -44,7 +44,7 @@ void GrrnlrrAudioProcessorEditor::buttonClicked(Button* button)
     std::cout << "a button has been clicked!" << std::endl;
 }
 ```
-If we compile now and click the button the text `a button has been clicked` should appear in your console. Once  we are sure that the button is working we add a function `void openButtonClicked()` to the `AudioProcessorEditor` class. Then we rewrite `buttonClicked` to call `openButtonClicked` when that specific button has been pressed:
+If we compile now and click the button the text `a button has been clicked` should appear in your console. Once we are sure that the button is working we add a function `void openButtonClicked()` to the `AudioProcessorEditor` class. Then we rewrite `buttonClicked` to call `openButtonClicked` when that specific button has been pressed:
 ```C++
 void GrrnlrrAudioProcessorEditor::buttonClicked(Button* button)
 {
@@ -70,15 +70,15 @@ void GrrnlrrAudioProcessorEditor::openButtonClicked()
 
 1. `FileChooser` is a class for creating dialogues for opening and saving files. Additionally the class provides methods for checking if a file was selected and returning a reference to the selected file. The constructor of `FileChooser` takes three arguements:
   1. A title for the file dialogue.
-  2. A reference to a File object from which to derive a path as the default path for the dialogue. If a empty file (`File::nonexsistent`) is supplied then a suitable path is taken according to the OS the plugin is running on. Usually this is the "home" or "User" folder.
+  2. A reference to a File object from which to derive a path as the default path for the dialogue. If an empty file (`File::nonexsistent`) is supplied then a suitable path is taken according to the OS the plugin is running on. Usually this is the "home" or "User" folder.
   3. A list of file extensions the dilalogue should allow the user to select.
 2. The function `browseForFileToOpen` creates the dialogue and once the dialogue has been closed returns a bool signifying if the user has chosen a file or not.
-If the user has chosen a file we first create a `File` object that holds the result of `FileChooser` dialogue. Then we copy the full path into a `String` variable named 'path'. Lastly we swap the values of `chosenPath` and `path`. `path` now holding a empty string and `chosenPath` holding the path to the file the user selected.
+If the user has chosen a file we first create a `File` object that holds the result of `FileChooser` dialogue. Then we copy the full path into a `String` variable named 'path'. Lastly we swap the values of `chosenPath` and `path`. `path` now holding an empty string and `chosenPath` holding the path to the file the user selected.
 3. Finally we wake up the background thread with a call to the function `notify`. This executes the `run` function and results in the loading of the file at the path we selected by pressing the open button.
 
 When we compile the plugin now we should be able to load sound files via a file dialogue. Additionally we have learned valuable techniques for extending our program.
 
-In the next chapter we will implement basic a basic scheduling algorithm for triggering multiple grains.
+In the next chapter we will implement a basic scheduling algorithm for triggering multiple grains.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management)
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Scheduling)

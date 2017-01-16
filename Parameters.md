@@ -28,7 +28,7 @@ In the SuperCollider version the envelope is a 4-point envelope function. The fi
 
 In the JUCE version I decided to implement the envelope in a way that is a bit faster to control and easier to program (not needing a fancy GUI). Additionally it covers most of the same ground as the SuperCollider implementation but omits some settings I never found myself using anyway.
 
-This envelope has three parameters: `center`, `sustain` and `curve`. `sustain` controls how much of the envelope the level is held at 1. For example at a sustain of 0.5 the envelope would have the level 1 for half of the duration of the grain. `center` governs the relationship between the attack, release and sustain of the envelope. The attack of the envelope is defined as `(1 - sustain) * center` and the release as `sustain + attack`. The `curve` parameter sets the curvature of the attack and release segments: negative values curve the segments upward, positive values curve them downward.
+This envelope has three parameters: `center`, `sustain` and `curve`. `sustain` controls for how much of the envelope the level is held at the value 1. For example at a sustain of 0.5 the envelope would have the level 1 for half of the duration of the grain. `center` governs the relationship between the attack, release and sustain of the envelope. The attack of the envelope is defined as `(1 - sustain) * center` and the release as `sustain + attack`. The `curve` parameter sets the curvature of the attack and release segments: negative values curve the segments upward, positive values curve them downward.
 
 Here are some examples of different envelope settings and their resulting envelopes:
 

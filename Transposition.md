@@ -3,7 +3,7 @@ To transpose the grains we have to change the playback speed. To do that we can 
 
 ![interpolation problem](http://raffaelseyfried.de/GRNLR/interpolation/interpolation_A.png)
 
-This leads to some pretty nasty aliasing effects. To avoid this we need to [interpolate](https://en.wikipedia.org/wiki/Interpolation) the sample values. The most straigh forward solution here would be to just look for the value on a straight line between the two samples we want to interpolate. This is called 'linear interpolation':
+This leads to some pretty nasty aliasing effects. To avoid this we need to [interpolate](https://en.wikipedia.org/wiki/Interpolation) the sample values. The most straight forward solution here would be to just look for the value on a straight line between the two samples we want to interpolate. This is called 'linear interpolation':
 
 ![linear interpolation](http://raffaelseyfried.de/GRNLR/interpolation/interpolation_B.png)
 
@@ -63,16 +63,16 @@ void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, in
 }
 ```
 
-1. Here we redefine to position as a floating point value. This is the exact playback position that might fall in between samples. We also define a integer `iPosition` that is is the next larger integer value of position. The [`std::ceil`](http://www.cplusplus.com/reference/cmath/ceil/) function rounds its argument up to the nearest integer. `std::ceil` does still return a value of type `float`. To use it later we also [cast](http://www.cplusplus.com/doc/tutorial/typecasting/) it as `int`.
+1. Here we redefine the position as a floating point value. This is the exact playback position that, after changing the playback speed, might fall in between samples. We also define a integer `iPosition` that is is the next larger integer value of position. The [`std::ceil`](http://www.cplusplus.com/reference/cmath/ceil/) function rounds its argument up to the nearest integer. `std::ceil` does still return a value of type `float`. To use it later we also [cast](http://www.cplusplus.com/doc/tutorial/typecasting/) it as `int`.
 
-2. We also declare a float `fracPos` which is defined as the difference between `position` and `iPosition`. This will always return a value between 0 and 1. This value will be used weigh the influence of the different samples during interpolation.
+2. We also declare a float `fracPos` which is defined as the difference between `position` and `iPosition`. This will always return a value between 0 and 1. This value will be used to weigh the influence of the different samples during interpolation.
 
 3. Here we index into the last 4 samples to get all the values for the interpolation function.
 
 4. Then we call the interpolation function and update the value for `currentSample`.
 
 ### Tests
-Similar to the envelope, we need to test the interpolation functionality thoroughly. To test the interpolation I first created a sound file containing a 1khz sine tone. I then played it back with the plugin using the following parameters:
+Similar to the envelope, we need to test the interpolation's functionality thoroughly. To test the interpolation I first created a sound file containing a 1khz sine tone. I then played it back with the plugin using the following parameters:
 ```C++
 void GrrnlrrAudioProcessor::run()
 {
@@ -123,7 +123,7 @@ That's not a very good result. The waveform looks jagged and the spectrum shows 
 
 ![spec bad sine B](http://raffaelseyfried.de/GRNLR/interpolation/spectrum_bad_sine_B.png)
 
-The waveform looks a bit better. One can see that the segments in between the original samples are being interpolated. But they are facing the wrong way. The spectrum also shows many aliasing frequencies but the frequencies albeit with much lower amplitude. The problem here was that I was calling the `cubicinterp` function with the arguments in the wrong order. With that fixed the waveform suddenly looked much worse:
+The waveform looks a bit better. One can see that the segments in between the original samples are being interpolated. But they are facing the wrong way. The spectrum also shows many aliasing frequencies albeit the frequencies with much lower amplitude. The problem here was that I was calling the `cubicinterp` function with the arguments in the wrong order. With that fixed the waveform suddenly looked much worse:
 
 ![wave bad sine C](http://raffaelseyfried.de/GRNLR/interpolation/wave_bad_sine_C.png)
 

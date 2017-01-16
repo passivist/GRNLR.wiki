@@ -1,4 +1,3 @@
-
 ## ReferenceCountedBuffer class
 To implement the `checkForPathToOpen` function we first have to define another class. The class will get its own file named `ReferenceCountedBuffer.h`. We'll add the file to the project in the same way we added `Grain.h`.
 This is the class:
@@ -82,7 +81,7 @@ setSize (400, 300);
 [...]
 ```
 
-If we compile and test the plugin now it should load and play the audio-file at the specified path.
+If we compile and test the plugin now, it should load and play the audio-file at the specified path.
 
 Next we should rewrite the `loadSample` function with the `ReferenceCountedBuffer`. First we change the type of `fileBuffer` from `AudioSampleBuffer` to `ReferenceCountedBuffer::Ptr`:
 ```C++
@@ -139,7 +138,7 @@ void GrrnlrrAudioProcessorEditor::loadSample(String path)
 1. Rather than supplying the `AudioSampleBuffer` directly to the `read` method of the `AudioFormatReader` we here have to first make that buffer available through the `ReferenceCountedBuffer`.
 2. We also have to rewrite the text output accessing the `ReferenceCountedBuffer`.
 
-Here we should once again test if everything is still working. Note that the buffer shouldn't play at this point because we 'disabled' the `processBlock` function by commenting out the code. We should however see text output that the buffer has been loaded correctly.
+Here we should once again test if everything is still working. Note that the buffer shouldn't play at this point because we 'disabled' the `processBlock` function by commenting out the code. We should however see text output in the terminal that the buffer has been loaded correctly.
 
 Now we can also rewrite the `processBlock` function like this:
 ```C++
@@ -167,11 +166,11 @@ void GrrnlrrAudioProcessor::processBlock (AudioSampleBuffer& buffer, MidiBuffer&
     }
 }
 ```
-A few things are happening at once here. First we make a local (to the scope of this function) copy of the pointer to our buffer. Doing this the buffer inside `processBlock` is totally independent of the messaging-thread where a buffer could be deleted or added while the function is running. Next we see if `retainedBuffer` is pointing to a valid buffer. If not we return from the function. Then finally we can make the buffer accessible the buffer and proceed. In the following code all mentions of `fileBuffer` have been renamed to `currentBuffer`.
+A few things are happening at once here. First we make a local (to the scope of this function) copy of the pointer to our buffer. Doing this the buffer inside `processBlock` is totally independent of the messaging-thread where a buffer could be deleted or added while the function is running. Next we see if `retainedBuffer` is pointing to a valid buffer. If not we return from the function. Then finally we can make the buffer accessible and proceed. In the following code all mentions of `fileBuffer` have been renamed to `currentBuffer`.
 
 Large changes like this affecting multiple places in the program are always more error prone. We have to change many things before the program can compile again and we can test it. A strategy that has worked well for me in these situations was when something went wrong to first pin-point exactly where the failure was happening. I started by backtracking my steps and commenting out the code I had just written. When the program would compile and run again (with limited functionality) I would add the functions back in one by one until the error would start to happen again. Knowing where the error is happening is often (more than) half the battle here.
 
-Next we will create a button for choosing a arbitrary file to load.
+Next we will create a button for choosing an arbitrary file to load.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Threads)
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/First-Button)

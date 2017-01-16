@@ -1,5 +1,5 @@
 ## Loading the file
-Now we declare the function we will be loading the File with. In addition to loading the file into a `AudioSampleBuffer` the resulting buffer should also be made available to the `AudioProcessor` object. The function is a member of `AudioProcessorEditor` so we'll put the declaration in the header file for the class. The function will also have a `String` argument to pass the path of the sound file into:
+Now we declare the function we will be loading the File with. In addition to loading the file into an `AudioSampleBuffer` the resulting buffer should also be made available to the `AudioProcessor` object. The function is a member of `AudioProcessorEditor` so we'll put the declaration in the header file for the class. The function will also have a `String` argument to pass the path of the sound file into:
 
 ```C++
 void loadAudioFile(String);
@@ -15,7 +15,7 @@ void GrrnlrrAudioProcessorEditor::loadAudioFile(String path)
 ```
 
 Here we can see some properties of the function:
-- the function is `void` it produces no return values
+- the function is `void`, it produces no return values
 - the function is a member of `GrrnlrrAudioProcessorEditor`<sup>[1](#::)</sup> our AudioProcessorEditor class
 - the function takes an argument `path` of type `String`
 
@@ -32,12 +32,12 @@ ScopedPointer<AudioFormatReader> reader(formatManager.createReaderFor(file));
 
 The [`ScopedPointer`](https://www.juce.com/doc/classScopedPointer) class implements a pointer that is automatically deleted when the program leaves [scope](http://en.cppreference.com/w/cpp/language/scope). When using a `ScopedPointer` we don't have to worry about the pointer being accessed in some illegal way (for example when the object it points to is already deleted). We need to access the `AudioFormatReader` with a pointer because it is an '[abstract class](https://en.wikibooks.org/wiki/C%2B%2B_Programming/Classes/Abstract_Classes)'.
 
-Next we'll define a pointer to an `AudioSampleBuffer` which has the length and channel configuration of the file we are trying to load:s
+Next we'll define a pointer to an `AudioSampleBuffer` which has the length and channel configuration of the file we are trying to load:
 ```C++
 ScopedPointer<AudioSampleBuffer> newBuffer = new AudioSampleBuffer(reader->numChannels, reader->lengthInSamples);
 ```
 
-The -> is a useful [access specifier](http://en.cppreference.com/w/cpp/language/operator_member_access) that allows us to access the object reader is pointing to in a clean way <sup>[2](#arrow)</sup>.
+The `->` operator is a useful [access specifier](http://en.cppreference.com/w/cpp/language/operator_member_access). It allows us to access  a member of the object the `ScopedPointer` `reader` is pointing to without first dereferencing the pointer <sup>[2](#arrow)</sup>.
 
 Finally we read all the samples in the sound file into the `AudioSampleBuffer`:
 ```C++

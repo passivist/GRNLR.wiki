@@ -57,7 +57,7 @@ void prepareToPlay (double sampleRate, int samplesPerBlock) override;
 void releaseResources() override;
 ```
 
-are executed whenever there is a change the audio configuration (for example on the start of the program or when switching audio devices) or when audio shuts down. They handle setting correct values for the sampling rate and block size or releasing resources like loaded samples when the program shuts down.
+are executed whenever there is a change in the audio configuration (for example on the start of the program or when switching audio devices) or when audio shuts down. They handle setting correct values for the sampling rate and block size or releasing resources like loaded samples when the program shuts down.
 
 Something you might have noticed is the keyword `override` at the end of the function declaration. This tells us that the function is overriding a [virtual function](http://en.cppreference.com/w/cpp/language/virtual) declared in a class this class inherits from. For me this the source for a lot of frustrating compiler errors and failing builds because most classes you can inherit from in JUCE have some virtual functions that you have to implement. This is important to keep in mind when adding inheritances to your class!
 
@@ -80,7 +80,7 @@ These functions allow for storing and recalling all the parameters of the plugin
 ### PluginEditor.h
 This file looks a lot more manageable.
 
-When we look at the constructor we will see than it gets passed a reference to the `PluginAudioProcessor` object into it. This reference is also defined as a private member `PluginAudioProcessor& processor`. This lets us access the AudioProcessor from inside the AudioProcessorEditor which is very useful whenever we want the GUI to change some aspect of audio processing (like a volume slider).
+When we look at the constructor we will see that it gets passed a reference to the `PluginAudioProcessor` object into it. This reference is also defined as a private member `PluginAudioProcessor& processor`. This lets us access the AudioProcessor from inside the AudioProcessorEditor which is very useful whenever we want the GUI to change some aspect of audio processing (like a volume slider).
 
 Apart from the constructor and the deconstructor there are only two more functions:
 ```C++

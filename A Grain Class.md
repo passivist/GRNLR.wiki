@@ -4,7 +4,7 @@ The `Grain` class will live in it's own header file so it's a little easier to r
 ![adding header](http://raffaelseyfried.de/GRNLR/SamplePlayer/adding_header.png)
 
 You need to re-save the Projucer project for the file to appear in your IDE.
-Now we need to add a `include` statement to the file "PluginProcessor.h":
+Now we need to add an `include` statement to the file "PluginProcessor.h":
 ```C++
 #include "Grain.h"
 ```
@@ -38,14 +38,14 @@ public:
 2. This is the `process` member function. It is basically the `processBlock` function we wrote at the end of the last chapter with some changes:
   1. The function now takes a few more arguments:
     - The `AudioSampleBuffer` is now called `currentBlock` to make the code more readable.
-    - The second argument is a reference to a second buffer, here we will pass the buffer that holds  the data in our sound file in.
+    - The second argument is also a reference to an `AudioSampleBuffer`. But instead of the audio-block here we are referencing the buffer holding the data of our sound file.
     - We also have arguments for the number of channels and the number of samples in the block and in the loaded file. This function will be executed every sample (and later more than once for every sample). We don't expect these values to change much so we pass them in.
     - the last argument is an integer called `time` from which we will derive the position to read from.
   2. We are now only iterating over the channels because the function will be called every sample from the `processBlock` function in the `AudioProcessor`.
-  3. We are now using the function argument `time` instead of the `filePosition` variable. We are also using the `+=` instead of the `=` operator. This results in the sample data from this grain being added to current audio block instead of overwriting it allowing for multiple overlapping audible grains. 
+  3. We are now using the function argument `time` instead of the `filePosition` variable. We are also using the `+=` instead of the `=` operator. This results in the sample data from this grain being added to the current audio block instead of overwriting it allowing for multiple overlapping audible grains.
 
 ## Changes to the AudioProcessor
-First we'll delete the `filePosition` variable and substitute it with new variable `long long int time` (time will be represented as samples resulting in the values getting quite big so we use a 64bit integer to avoid overflows) in the header of the `AudioProcessor` class we will also assign time the value `0` in the construcor of the class. We must also make sure we initialize our grain variable in the constructors initialization list:
+First we'll delete the `filePosition` variable and substitute it with new variable `long long int time` (time will be represented as samples resulting in the values getting quite big so we use a 64bit integer to avoid overflows) in the header of the `AudioProcessor` class we will also assign time the value `0` in the constructor of the class. We must also make sure we initialize our grain variable in the constructors initialization list:
 
 ```C++
 GrrnlrrAudioProcessor::GrrnlrrAudioProcessor() : grain(Grain())

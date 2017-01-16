@@ -1,5 +1,5 @@
 ## Persistence
-As it is now our plugin has all the parameters we need. But one thing it lacks is parameter persistence. This is crucial when working on real life projects in your DAW: you want the plugin to remember its state between sessions. Luckily JUCE provides two functions to handle this: the `getStateInformation` and `setStateInformation` functions. These functions are called whenever the user saves or loads a project in his DAW.
+As it is now, our plugin has all the parameters we need. But one thing it lacks is parameter persistence. This is crucial when working on real life projects in your DAW: you want the plugin to remember its state between sessions. Luckily JUCE provides two functions to handle this: the `getStateInformation` and `setStateInformation` functions. These functions are called whenever the user saves or loads a project in his DAW.
 
 What we want to do here is on a call to `getStateInformation` iterate through all the plugin parameters and store them to a xml file. When `setStateInformation` is called we want to parse that file and restore the values of our parameters to these values.
 
@@ -81,7 +81,7 @@ void GrrnlrrAudioProcessor::setStateInformation (const void* data, int sizeInByt
 }
 ```
 
-1. Here we load the binary data provided by the functions first argument into a `XmlElement` object `xmlState`. We don't access the data directly but instead create a pointer to it that is local to this function, this way we don't have to worry about deleting the object later.
+1. Here we load the binary data provided by the function's first argument into a `XmlElement` object `xmlState`. We don't access the data directly but instead create a pointer to it that is local to this function, this way we don't have to worry about deleting the object later.
 2. Here we set our parameters to the values in the `xmlState` object similar to how we wrote them:
   1. We check if `xmlState` points to something.
   2. We also check if the data is actually meant for our plugin.

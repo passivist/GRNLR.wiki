@@ -31,11 +31,11 @@ void GrrnlrrAudioProcessor::run()
 }
 ```
 1. Here we output the current size of `grainStack` to the console so we can check later if `grainStack` has the size we would expect it to have. Right now that size is 1.
-2. For safety we check if the size is greater than 1. If it is we iterate over the array backwards. Note that we have to subtract by 1 because the number of elements in the array counts from 1 and the index from 0. When changing an array it is safer to iterate backwards over it. When we remove an element from the array the index of all the elements following it gets reduced by one. If we were to iterate forwards we could produce an out of bounds error if we delete the next to last element. The last element would then have the index of the next  to last element and when we increment our index we would try to access an element that is not part of the array anymore, resulting in a crash.
+2. For safety we check if the size is greater than 1. If it is we iterate over the array backwards. Note that we have to subtract by 1 because the number of elements in the array counts from 1 and the index from 0. When changing an array it is safer to iterate backwards over it. When we remove an element from the array the index of all the elements following it gets reduced by one. If we were to iterate forwards we could produce an out of bounds error if we delete the next to last element. The last element would then have the index of the next to last element and when we increment our index we would try to access an element that is not part of the array anymore, resulting in a crash.
 3. Here we check if the grain at the current index has already ended by comparing the time the grain ends with the current time. If the grain is found to have ended we remove it from the array.
 4. Finally we output some data to the console to compare our expectation of how the program should behave to its actual behavior.
 
-If we compile and test the plugin now the output in the console after loading a sound file look something like this:
+If we compile and test the plugin now the output in the console after loading a sound file looks something like this:
 ```
 We have a file!
 Buffer named 'Piano_D11_High.wav' constructed. numChannels = 2, numSamples = 444641
@@ -113,7 +113,9 @@ Two things are changed here:
 2. We changed the access to the `grainStack` so we process each grain.
 
 #### changes to the `run` function
-The position our grain starts to play is a parameter that has to be quite robust. We want to randomize it later and always assure no matter how much we twist and warp it later it will always lay inside the possible values for the sample. This becomes especially important if we start at the "edges" of the sample: the beginning or the end. At the end we have the problem that randomized values may surpass the number of samples in the buffer. At the beginning values may become negative. Here we will write a small utility function that will wrap the values so no matter what values we supply they will always lay in the legal range for the buffer:
+The position our grain starts to play is a parameter that has to be quite robust. We want to randomize it later so we must assure that it will always be inside the permitted value-range for the sample.
+
+This becomes especially important if we start at the "edges" of the sample: the beginning or the end. At the end we have the problem that randomized values may surpass the number of samples in the buffer. At the beginning values may become negative. Here we will write a small utility function that will wrap the values so no matter what values we supply they will always lay in the legal range for the buffer:
 ```C++
 int GrrnlrrAudioProcessor::wrap(int val, const int low, const int high)
 {
@@ -163,7 +165,7 @@ void GrrnlrrAudioProcessor::run()
 }
 ```
 1. First we check if a valid buffer exists.
-2. We add a new `Grain` object to the `grainStack`. Note that we should schedule a bit into the future so our grain always starts from the beginning. We also give the grain a length (in samples) and a startPosition (also in samples). I recommend playing around with these values a bit to test edge cases: do very small grains still work (they should!) how about very long grains. What happens if we supply different values for the start position, for example very near to the end of the sample or after the end of the sample. What happens with negative sample values. The plugin shouldn't crash in any of those cases.
+2. We add a new `Grain` object to the `grainStack`. Note that we should schedule a bit into the future so our grain always starts from the beginning. We also give the grain a length (in samples) and a startPosition (also in samples). I recommend playing around with these values a bit to test edge cases: do very small grains still work? (they should!) How about very long grains? What happens if we supply different values for the start position, for example very near to the end of the sample or after the end of the sample? What happens with negative values for the sample position? The plugin shouldn't crash in any of those cases.
 
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Make-Grains-End)
