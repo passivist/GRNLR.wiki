@@ -18,7 +18,7 @@
   - [Make Grains End](https://github.com/passivist/GRNLR/wiki/Make-Grains-End)
   - [Scheduling Loop](https://github.com/passivist/GRNLR/wiki/Scheduling-Loop)
 8. [Extending the Grain Class](https://github.com/passivist/GRNLR/wiki/Extending-the-Grain-Class)
-  - [Variable Grain Window](https://github.com/passivist/GRNLR/wiki/Variable-Grain-Envelope)
+  - [Variable Grain Envelope](https://github.com/passivist/GRNLR/wiki/Variable-Grain-Envelope)
   - [Transposition](https://github.com/passivist/GRNLR/wiki/Transposition)
 9. [GUI](https://github.com/passivist/GRNLR/wiki/GUI)
   - [Sliders and Buttons](https://github.com/passivist/GRNLR/wiki/Sliders-and-Buttons)
