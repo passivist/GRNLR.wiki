@@ -17,7 +17,7 @@ The header files declare two [classes](http://www.cplusplus.com/doc/tutorial/cla
 The Projucer creates the files as such that the classes are named `*NameOfProject*AudioProcessor` and `*NameOfProject*AudioProcessorEditor` respectively.
 I will be calling these classes `PluginAudioProcessor` and `PluginAudioProcessor` for brevity.
 
-These two classes implement all the main functionality of the plugin: the `PluginAudioProcessor` class handles all processing of audio or midi and the `PluginAudioProcessorEditor` class everything concerning GUI and user interaction.
+These two classes implement all the main functionality of the plugin: the `PluginAudioProcessor` class handles all processing of audio or MIDI and the `PluginAudioProcessorEditor` class everything concerning GUI and user interaction.
 
 So why are the classes split up that way? When the program runs the two classes are instantiated as two objects. These objects will be running on two seperate threads. The `PluginAudioProcessor` object will run on the "audio thread" and the `PluginAudioProcessorEditor` will run on the "message thread" GUIs often have to wait for either the user to input something or for callbacks from the operating system. The audio processing has to happen in real time so it is never a good idea to do anything asynchronous (like GUI or loading files) on the audio thread.
 
@@ -48,9 +48,9 @@ PluginAudioProcessor();
 ~PluginAudioProcessor();
 ```
 
-These are special functions responsible for initializing the class as well as allocating and deallocation space for the class in memory.
+These are special functions responsible for initializing the class as well as allocating and deallocating space for the class in memory.
 
-The next two functions
+The next two functions:
 
 ```C++
 void prepareToPlay (double sampleRate, int samplesPerBlock) override;
@@ -59,7 +59,7 @@ void releaseResources() override;
 
 are executed whenever there is a change in the audio configuration (for example on the start of the program or when switching audio devices) or when audio shuts down. They handle setting correct values for the sampling rate and block size or releasing resources like loaded samples when the program shuts down.
 
-Something you might have noticed is the keyword `override` at the end of the function declaration. This tells us that the function is overriding a [virtual function](http://en.cppreference.com/w/cpp/language/virtual) declared in a class this class inherits from. For me this the source for a lot of frustrating compiler errors and failing builds because most classes you can inherit from in JUCE have some virtual functions that you have to implement. This is important to keep in mind when adding inheritances to your class!
+Something you might have noticed is the keyword `override` at the end of the function declaration. This tells us that the function is overriding a [virtual function](http://en.cppreference.com/w/cpp/language/virtual) declared in a class this class inherits from. For me this was the source for a lot of frustrating compiler errors and failing builds because most classes you can inherit from in JUCE have some virtual functions that you have to implement. This is important to keep in mind when adding inheritances to your class!
 
 The next function we are interested in is:
 ```C++

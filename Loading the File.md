@@ -77,4 +77,4 @@ ___
 
 <a name="arrow">2</a>: In this situation we want to access a member of the object reader is pointing to. For that to work correctly we first have to dereference the object reader is pointing to and then access this object. Verbosely we might write `(*reader).numChannels`. `->` is just a shorthand for that.
 
-<a name="buffer">3</a>: Of course you'll need to substitute the path in my example for a suitable path to a sound file on your system.
+<a name="sample">3</a>: Of course you'll need to substitute the path in my example for a suitable path to a sound file on your system.
