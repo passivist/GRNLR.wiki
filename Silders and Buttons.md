@@ -1,10 +1,10 @@
 ## Parameters
 To add a new parameter we must follow a few steps:
-1. We have to declare a pointer to the parameter in "PluginProcessor.h":
+We have to declare a pointer to the parameter in "PluginProcessor.h":
 ```C++
 AudioParameterFloat* positionParam;
 ```
-2. We then have to add the parameter to the `PluginAudioProcessor` initializer list and create an `AudioParameterFloat` object in the constructor:
+We then have to add the parameter to the `PluginAudioProcessor` initializer list and create an `AudioParameterFloat` object in the constructor:
 ```C++
 GrrnlrrAudioProcessor::GrrnlrrAudioProcessor() : Thread("scheduling thread"),
                                                  positionParam(nullptr)
@@ -15,14 +15,14 @@ GrrnlrrAudioProcessor::GrrnlrrAudioProcessor() : Thread("scheduling thread"),
     startThread();
 }
 ```
-The constructor of `AudioParameterFloat` takes these arguments: a parameter ID `String`, a `String` for the name, the lowest and the highest value and a default value. We could also use a `NormalisableRange<type>(start, end, step, skew)` object this allows us to also set the mid point and step size of our parameter. If we would for example want a slider that had its mid point at 0.25 our code would look like this:
+The constructor of `AudioParameterFloat` takes these arguments: a parameter ID `String`, a `String` for the name, the lowest and the highest value and a default value. We could also use a `NormalisableRange<type>(start, end, step, skew)` object. This allows us to also set the mid point and step size of our parameter. If we would for example want a slider that had its mid point at 0.25 our code would look like this:
 ```C++
 addParameter(positionParam = new AudioParameterFloat("pos", "Position", NormalisableRange<float>(0.0f, 1.0f, 0.01f, 0.25f), 0.5f));
 ```
 
 Note that I moved the call to `startThread()` after the `addParameter` call. This is necessary because otherwise the parameters would be undefined in the `run` function, crashing the program.
 
-3. We can then point to the `AudioParameterFloat` object when we want to use the value it contains, as we can see in the `run()` function of the PluginAudioProcessor where we define the variable `int startPosition` as current value of the `AudioParameterFloat` object `positionParam` multiplied by the `int numSamples` variable:
+We can then point to the `AudioParameterFloat` object when we want to use the value it contains, as we can see in the `run()` function of the PluginAudioProcessor where we define the variable `int startPosition` as current value of the `AudioParameterFloat` object `positionParam` multiplied by the `int numSamples` variable:
 
 ```C++
 // [...]
@@ -180,7 +180,7 @@ If everything is set up correctly your plugin should look like this and the posi
 
 ![position slider](http://raffaelseyfried.de/GRNLR/GUI/positionSlider.png)
 
-### Randomisaton
+### Randomizaton
 Next we want to add a parameter and GUI element for adding a random element to the grain position. For this we must first add another parameter to the plugin:
 ```C++
 addParameter(randPosParam = new AudioParameterFloat("randPos", "Random Position", NormalisableRange<float>(0.0, 1.0, 0.01, 0.5), 0.0f));
