@@ -42,7 +42,7 @@ private:
 ```
 
 `ReferenceCountedBuffer` is a subclass of `ReferenceCountedObject`. `ReferenceCountedObject` is a base class that contains methods that manage the automatic deletion of objects once they are no longer needed. This employs the technique of ['reference counting'](https://en.wikipedia.org/wiki/Reference_counting)<sup>[1](#counting)</sup> to test if an object is still in use.
-1. A class inheriting from `ReferenceCountedObject` has to be made accessible with a `ReferenceCountedObjectPtr` with the type of the class. In our case this we would need to access the pointer like this: `ReferenceCountedBuffer::ReferenceCountedObjectPtr<ReferenceCountedBuffer>`. This is a quite unwieldy construction that we can simplify with a [`typedef`](http://en.cppreference.com/w/cpp/language/typedef). A `typedef` allows us to give a type a different name. Here we give the type `ReferenceCountedObjectPtr<ReferenceCountedBuffer>` the name `Ptr` and can access the type now with `ReferenceCountedBuffer::Ptr`.
+1. A class inheriting from `ReferenceCountedObject` has to be made accessible with a `ReferenceCountedObjectPtr` with the type of the class. In our case this we would need to access the pointer like this: `ReferenceCountedBuffer::ReferenceCountedObjectPtr<ReferenceCountedBuffer>`. This is a quite unwieldy construction that we can simplify with a [`typedef`](http://en.cppreference.com/w/cpp/language/typedef). A `typedef` allows us to give a type a different name. Here we give the type `ReferenceCountedObjectPtr<ReferenceCountedBuffer>` the name `Ptr`. This allows us to access the the type with `ReferenceCountedBuffer::Ptr`.
 2. In the constructor we set defaults with the `:` operator. We supply a name for the buffer for debugging and also supply the buffer itself. In the constructors function body we print the name of the buffer to the console.
 3. We also define a method for accessing the buffer.
 
@@ -67,8 +67,8 @@ void GrrnlrrAudioProcessorEditor::checkForPathToOpen()
     }
 }
 ```
-In the function we declare a variable `String pathToOpen` and swap the values of `pathToOpen` and `chosenPath` it with the JUCE function swap. `pathToOpen` open will be an empty string. With this we assure that chosenPath will always be empty after we execute `checkForPathToOpen`. This prevents that once we supply a path for `chosenPath` the program will try to load the sample multiple times.
-Next we check if `pathToOpen` is still empty. If that is the case that means that we have no sample to load. If we have a valid path we first post a short message for debugging and then call the function `loadSample` with `pathToOpen`.
+In the function we declare a variable `String pathToOpen` and swap the values of `pathToOpen` and `chosenPath` with the JUCE function `swap`. `pathToOpen` will be an empty string before the operation and afterwards hold the value of `chosenPath`. With this we assure that chosenPath will always be empty after we execute `checkForPathToOpen`. This prevents that once we supply a path for `chosenPath` the program will try to load the sample multiple times.
+Next we check if `pathToOpen` is still empty. If that is the case that means that we have no sample to load. If we have a valid path we first post a short message for debugging and then call the function `loadSample` with `pathToOpen` passed in.
 
 To test if everything is working we can temporarily define `chosenPath` in the constructor of the `AudioProcessorEditor` class:
 ```C++

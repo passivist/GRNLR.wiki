@@ -1,6 +1,6 @@
 ## Threads
 ### Adding a thread
-[Threads](https://en.wikipedia.org/wiki/Thread_(computing)) allow the simultaneous execution of two processes on the same CPU. Our program as it is implemented right now will be blocked for the duration of loading the sound file. This can be quite long depending on the size of the file and the speed of the system. In general we want to avoid this kind of behavior we want the user to still be able to interact with the GUI while loading the file for example. It is sensible to run the function that is doing the loading on a different background thread.
+[Threads](https://en.wikipedia.org/wiki/Thread_(computing)) allow the simultaneous execution of two processes on the same CPU. Our program as it is implemented right now will be blocked for the duration of loading the sound file. This can be quite long depending on the size of the file and the speed of the system. In general we want to avoid this kind of behavior because we want the user to still be able to interact with the GUI while loading the file. It is sensible to run the function that is doing the loading on a different background thread.
 
 In JUCE the objects `AudioProcessor` and `AudioProcessorEditor` are already running on two seperate threads (called the audio and the messaging-thread). We can also implement a background thread on each of these objects by making the class inherit from the `Thread` class. For loading the buffer we will implement a background thread for the `AudioProcessorEditor` object. We do that by adding `Thread` to the list of classes `AudioProcessorEditor` inherits from:
 
@@ -89,7 +89,7 @@ void GrrnlrrAudioProcessorEditor::run()
 }
 ```
 
-The exclamation mark (!) is a logical negation, changing true to false and false to true for boolean values. In this case it negates the bool `threadShouldExit` returns. So while the thread is *not* being shut down the run functions loops. The `wait(int)` causes the thread from which the function is called to wait for the time in millisecond specified by the first argument.
+The exclamation mark (!) is a logical negation, changing true to false and false to true for boolean values. In this case it negates the bool `threadShouldExit` returns. So while the thread is *not* being shut down the run functions loops. The `wait(int)` statement causes the thread from which the function is called to wait for the time in millisecond specified by the first argument.
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/A-Grain-Class)
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Thread-Safe-Sample-Management#)
