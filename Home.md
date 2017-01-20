@@ -21,7 +21,7 @@
   - [Variable Grain Envelope](https://github.com/passivist/GRNLR/wiki/Variable-Grain-Envelope)
   - [Transposition](https://github.com/passivist/GRNLR/wiki/Transposition)
 9. [GUI](https://github.com/passivist/GRNLR/wiki/GUI)
-  - [Sliders and Buttons](https://github.com/passivist/GRNLR/wiki/Sliders-and-Buttons)
+  - [Sliders and Buttons](https://github.com/passivist/GRNLR/wiki/Silders-and-Buttons)
   - [Persistence](https://github.com/passivist/GRNLR/wiki/Persistence)
 10. [Beyond this Tutorial](https://github.com/passivist/GRNLR/wiki/Beyond-this-Tutorial)
 

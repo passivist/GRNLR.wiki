@@ -84,4 +84,4 @@ In the next chapter we will implement a basic scheduling algorithm for triggerin
 [next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Scheduling)
 
 ___
-<a name="this">1</a>: The function `addListener` expects a pointer to an object of type `ButtonListener` as an argument. The keyword `this` denotes a reference to the object from which `this` is called. In our case `this` is our `AudioProcessorEditor` object. Since we `AudioProcessorEditor` inherits from `Button::Listener` `AudioProcessorEditor` is of type `ButtonListener`. In this way the `Button` object is bound to our `AudioProcessorEditor` object.
+<a name="this">1</a>: The function `addListener` expects a pointer to an object of type `ButtonListener` as an argument. The keyword `this` denotes a reference to the object from which `this` is called. In our case `this` is our `AudioProcessorEditor` object. Since `AudioProcessorEditor` inherits from `Button::Listener` `AudioProcessorEditor` is now of type `ButtonListener`. In this way the `Button` object is bound to our `AudioProcessorEditor` object.

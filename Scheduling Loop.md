@@ -136,13 +136,13 @@ void GrrnlrrAudioProcessor::run()
         int dur = 1000;
 
         // delete grains
-        std::cout << "stack size: " << grainStack.size() << std::endl; // [1]
+        std::cout << "stack size: " << grainStack.size() << std::endl;
         if( grainStack.size() > 0){
-            for (int i=grainStack.size() - 1; i >= 0; --i) { // [2]
+            for (int i=grainStack.size() - 1; i >= 0; --i) {
                 // check if the grain has ended
-                int grainEnd = grainStack[i].onset + grainStack[i].length; // [3]
+                int grainEnd = grainStack[i].onset + grainStack[i].length;
                 bool hasEnded = grainEnd < time;
-                if(hasEnded) grainStack.remove(i); // [4]
+                if(hasEnded) grainStack.remove(i);
 
                 std::cout   << "hasEnded: "     << hasEnded
                             << " grainEnd: "    << grainEnd

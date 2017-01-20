@@ -7,4 +7,4 @@ We will start by first implementing a parameter for the start position of the gr
 
 
 [<<< last Chapter](https://github.com/passivist/GRNLR/wiki/Transposition)
-[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Sliders-and-Buttons)
+[next Chapter >>>](https://github.com/passivist/GRNLR/wiki/Silders-and-Buttons)

@@ -1,5 +1,5 @@
 ## Variable Grain Envelope
-The first thing we'll be adding to the grain class will be a variable envelope. The features of the envelope are described in more detail in the [concept chapter](https://github.com/passivist/GRNLR/wiki/Concept). Since developing the plugin I wanted to keep the envelope's functionality from the the SuperCollider prototype I adapted the envelope function from.
+The first thing we'll be adding to the grain class will be a variable envelope. The features of the envelope are described in more detail in the [concept chapter](https://github.com/passivist/GRNLR/wiki/Concept). Since developing the plugin I wanted to keep the envelopes functionality from the the SuperCollider prototype I adapted the envelope function from.
 To describe the envelope we must declare a few extra members of `Grain` and initialize them in the constructor:
 ```C++
 [...]
@@ -79,9 +79,9 @@ void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, in
     }
 ```
 
-Now it's time to test if everything is working correctly. Since we are still hardcoding the values for the grains in the `run` function we can set them so debugging is easier. While/during testing and trying out different things here I chose a fairly long value for the duration (1000 milliseconds or more) and a very short value for the length of the grain (50 samples). I then posted values for `envPos`, `aPos`, `rPos` and `gain` to the console checking if all of them were in the right ranges and behaved like I expected them to.
+Now it's time to test if everything is working correctly. Since we are still hardcoding the values for the grains in the `run` function we can set them so debugging is easier. While testing and trying out different things here I chose a fairly long value for the duration (1000 milliseconds or more) and a very short value for the length of the grain (50 samples). I then posted values for `envPos`, `aPos`, `rPos` and `gain` to the console checking if all of them were in the right ranges and behaved like I expected them to.
 
-Right now the envelope has just linear segments. We want to also add a curve argument that curves the envelope segments up and down. We first need to add another member to our grain class `float envCurve`. After we added everything to the constructor and edited the `run` function we will adapt our envelope function:
+Right now the envelope has just linear segments. We want to also add a curve argument that curves the envelope segments up and down. We first need to add another member to our grain class `float envCurve`. After we added the new parameter to the constructor and edited the `run` function we will adapt our envelope function:
 ```C++
 float envelope (int time)
 {

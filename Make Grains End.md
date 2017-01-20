@@ -41,9 +41,9 @@ void process (AudioSampleBuffer& currentBlock, AudioSampleBuffer& fileBuffer, in
 }
 ```
 
-For this we define an integer 'position' that offsets the global time by the value in samples. We now use this 'position' variable to index into our buffer. This will assure that the grain will start playing the buffer from `startPosition` no matter how far we schedule it into the future.
+For this we define an integer `position` that offsets the global time by the value in samples. We now use this 'position' variable to index into our buffer. This will assure that the grain will start playing the buffer from `startPosition` no matter how far we schedule it into the future.
 
-Then we delete our 'grain' from the `AudioProcessor` variable instead declaring an array called grainStack. Note that this is an `Array` class defined in the JUCE framework that is different from the `std::array` or the C-style `Array` classes. Most notably it allows adding and removing of elements much like the `vector` but also sorting of the array and other useful features.
+Then we delete our `grain` variable from the `AudioProcessor` instead declaring an array called `grainStack`. Note that this is an `Array` class defined in the JUCE framework that is different from the `std::array` or the C-style `Array` classes. Most notably it allows adding and removing of elements much like the `vector` class but also sorting of the array and other useful features.
 
 The type of object that we want the array to hold is supplied in the declaration:
 ```C++
@@ -56,7 +56,7 @@ time = 0;
 grainStack.add( Grain(88200, 44100, 0) );
 ```
 
-Here we a new `Grain` object with the values for onset and length of 88200 and 44100. We plan to test with these values if the grain should be playing or not. `startPosition` will remain 0 for now.
+Here we create a new `Grain` object with the values for onset and length of 88200 and 44100. We plan to test with these values if the grain should be playing or not. `startPosition` will remain 0 for now.
 
 Also we have to do some changes to the `processBlock` function:
 ```C++   
