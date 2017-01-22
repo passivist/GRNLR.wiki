@@ -15,7 +15,7 @@ The header files declare two [classes](http://www.cplusplus.com/doc/tutorial/cla
 * `PluginAudioProcessorEditor`
 
 The Projucer creates the files as such that the classes are named `*NameOfProject*AudioProcessor` and `*NameOfProject*AudioProcessorEditor` respectively.
-I will be calling these classes `PluginAudioProcessor` and `PluginAudioProcessor` for brevity.
+I will be calling these classes `PluginAudioProcessor` and `PluginAudioProcessorEditor` for brevity.
 
 These two classes implement all the main functionality of the plugin: the `PluginAudioProcessor` class handles all processing of audio or MIDI and the `PluginAudioProcessorEditor` class everything concerning GUI and user interaction.
 

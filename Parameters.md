@@ -1,5 +1,5 @@
 ## Parameters of granular synthesis
-When developing the prototype especially while playing around with it before I implemented the GUI a number of parameters concerning the single grains that seemed useful started to emerge:
+When developing the prototype, especially while playing around with it before I implemented the GUI, a number of parameters concerning the single grains that seemed useful started to emerge:
  * duration
  * length
  * transposition
